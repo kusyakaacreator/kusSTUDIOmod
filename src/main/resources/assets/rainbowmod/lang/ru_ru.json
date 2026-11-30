@@ -1,1 +1,6 @@
-{ "block.rainbowmod.rainbow_block": "Радужный блок" }
+{
+  "block.rainbowmod.rainbow_block": "Радужный блок",
+  "block.rainbowmod.hacker_block": "Хакерский блок",
+  "item.rainbowmod.kusstudio_logo": "KusStudioYT",
+  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT"
+}
