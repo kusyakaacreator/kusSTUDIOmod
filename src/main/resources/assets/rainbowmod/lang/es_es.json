@@ -1,6 +1,20 @@
 {
   "block.rainbowmod.rainbow_block": "Bloque arcoíris",
   "block.rainbowmod.hacker_block": "Bloque de hacker",
+  "block.rainbowmod.lava_block": "Bloque de lava",
+  "block.rainbowmod.water_block": "Bloque de agua",
+  "block.rainbowmod.money_block": "Bloque de dinero",
   "item.rainbowmod.kusstudio_logo": "KusStudioYT",
-  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT"
+  "item.rainbowmod.rainbow_sword": "Espada arcoíris",
+  "item.rainbowmod.rainbow_pickaxe": "Pico arcoíris",
+  "item.rainbowmod.hearts": "Corazones",
+  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT",
+  "gui.rainbowmod.hearts.title": "Elegir corazones",
+  "gui.rainbowmod.hearts.normal": "Normal",
+  "gui.rainbowmod.hearts.rainbow": "Arcoíris",
+  "gui.rainbowmod.hearts.half": "Medio corazón",
+  "gui.rainbowmod.hearts.many": "Muchos (50)",
+  "gui.rainbowmod.hearts.count": "Cantidad: %s",
+  "gui.rainbowmod.hearts.apply": "Aplicar",
+  "tooltip.rainbowmod.hearts": "Clic derecho para elegir corazones"
 }

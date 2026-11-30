@@ -5,10 +5,10 @@ logoFile="logo.png"
 
 [[mods]]
 modId="rainbowmod"
-version="1.0.0"
+version="1.1.0"
 displayName="kusSTUDIOmod"
 authors="kusSTUDIO"
-description='''kusSTUDIOmod добавляет в игру радужный блок.'''
+description='''kusSTUDIOmod добавляет радужные блоки, предметы, блоки лавы, воды и денег, а также предмет «Сердца».'''
 
 [[dependencies.rainbowmod]]
     modId="forge"

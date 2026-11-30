@@ -1,0 +1,20 @@
+{
+  "block.rainbowmod.rainbow_block": "Дугин блок",
+  "block.rainbowmod.hacker_block": "Хакерски блок",
+  "block.rainbowmod.lava_block": "Блок лаве",
+  "block.rainbowmod.water_block": "Блок воде",
+  "block.rainbowmod.money_block": "Блок новца",
+  "item.rainbowmod.kusstudio_logo": "KusStudioYT",
+  "item.rainbowmod.rainbow_sword": "Дугин мач",
+  "item.rainbowmod.rainbow_pickaxe": "Дугин пијук",
+  "item.rainbowmod.hearts": "Срца",
+  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT",
+  "gui.rainbowmod.hearts.title": "Изабери срца",
+  "gui.rainbowmod.hearts.normal": "Нормална",
+  "gui.rainbowmod.hearts.rainbow": "Дугина",
+  "gui.rainbowmod.hearts.half": "Пола срца",
+  "gui.rainbowmod.hearts.many": "Много (50)",
+  "gui.rainbowmod.hearts.count": "Количина: %s",
+  "gui.rainbowmod.hearts.apply": "Примени",
+  "tooltip.rainbowmod.hearts": "Десни клик за избор срца"
+}

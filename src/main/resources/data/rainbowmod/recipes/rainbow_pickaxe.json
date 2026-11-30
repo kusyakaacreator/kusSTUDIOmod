@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DRD",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "R": {
+      "item": "rainbowmod:rainbow_block"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "rainbowmod:rainbow_pickaxe",
+    "count": 1
+  }
+}

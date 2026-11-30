@@ -1,0 +1,20 @@
+{
+  "block.rainbowmod.rainbow_block": "Райдужний блок",
+  "block.rainbowmod.hacker_block": "Хакерський блок",
+  "block.rainbowmod.lava_block": "Блок Лави",
+  "block.rainbowmod.water_block": "Блок Води",
+  "block.rainbowmod.money_block": "Грошовий блок",
+  "item.rainbowmod.kusstudio_logo": "KusStudioYT",
+  "item.rainbowmod.rainbow_sword": "Райдужний Меч",
+  "item.rainbowmod.rainbow_pickaxe": "Райдужна кирка",
+  "item.rainbowmod.hearts": "Серця",
+  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT",
+  "gui.rainbowmod.hearts.title": "Вибір сердець",
+  "gui.rainbowmod.hearts.normal": "Звичайне",
+  "gui.rainbowmod.hearts.rainbow": "Райдужні",
+  "gui.rainbowmod.hearts.half": "Півсерця",
+  "gui.rainbowmod.hearts.many": "Багато (50)",
+  "gui.rainbowmod.hearts.count": "Кількість: %s",
+  "gui.rainbowmod.hearts.apply": "Застосувати",
+  "tooltip.rainbowmod.hearts": "ПКМ — вибрати серця"
+}
