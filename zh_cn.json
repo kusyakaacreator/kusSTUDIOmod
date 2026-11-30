@@ -1,0 +1,20 @@
+{
+  "block.rainbowmod.rainbow_block": "彩虹方块",
+  "block.rainbowmod.hacker_block": "黑客方块",
+  "block.rainbowmod.lava_block": "熔岩方块",
+  "block.rainbowmod.water_block": "水方块",
+  "block.rainbowmod.money_block": "金钱方块",
+  "item.rainbowmod.kusstudio_logo": "KusStudioYT",
+  "item.rainbowmod.rainbow_sword": "彩虹剑",
+  "item.rainbowmod.rainbow_pickaxe": "彩虹镐",
+  "item.rainbowmod.hearts": "爱心",
+  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT",
+  "gui.rainbowmod.hearts.title": "选择爱心",
+  "gui.rainbowmod.hearts.normal": "普通",
+  "gui.rainbowmod.hearts.rainbow": "彩虹",
+  "gui.rainbowmod.hearts.half": "半颗心",
+  "gui.rainbowmod.hearts.many": "大量 (50)",
+  "gui.rainbowmod.hearts.count": "数量：%s",
+  "gui.rainbowmod.hearts.apply": "应用",
+  "tooltip.rainbowmod.hearts": "右键选择爱心"
+}

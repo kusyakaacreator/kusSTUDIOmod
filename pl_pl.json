@@ -1,0 +1,20 @@
+{
+  "block.rainbowmod.rainbow_block": "Tęczowy blok",
+  "block.rainbowmod.hacker_block": "Blok hakera",
+  "block.rainbowmod.lava_block": "Blok lawy",
+  "block.rainbowmod.water_block": "Blok wody",
+  "block.rainbowmod.money_block": "Blok pieniędzy",
+  "item.rainbowmod.kusstudio_logo": "KusStudioYT",
+  "item.rainbowmod.rainbow_sword": "Tęczowy miecz",
+  "item.rainbowmod.rainbow_pickaxe": "Tęczowy kilof",
+  "item.rainbowmod.hearts": "Serca",
+  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT",
+  "gui.rainbowmod.hearts.title": "Wybór serc",
+  "gui.rainbowmod.hearts.normal": "Zwykłe",
+  "gui.rainbowmod.hearts.rainbow": "Tęczowe",
+  "gui.rainbowmod.hearts.half": "Pół serca",
+  "gui.rainbowmod.hearts.many": "Dużo (50)",
+  "gui.rainbowmod.hearts.count": "Ilość: %s",
+  "gui.rainbowmod.hearts.apply": "Zastosuj",
+  "tooltip.rainbowmod.hearts": "Kliknij prawym, aby wybrać serca"
+}

@@ -1,0 +1,20 @@
+{
+  "block.rainbowmod.rainbow_block": "Bloc arc-en-ciel",
+  "block.rainbowmod.hacker_block": "Bloc de hacker",
+  "block.rainbowmod.lava_block": "Bloc de lave",
+  "block.rainbowmod.water_block": "Bloc d'eau",
+  "block.rainbowmod.money_block": "Bloc d'argent",
+  "item.rainbowmod.kusstudio_logo": "KusStudioYT",
+  "item.rainbowmod.rainbow_sword": "Épée arc-en-ciel",
+  "item.rainbowmod.rainbow_pickaxe": "Pioche arc-en-ciel",
+  "item.rainbowmod.hearts": "Cœurs",
+  "itemGroup.rainbowmod.kusstudioyt": "KusStudioYT",
+  "gui.rainbowmod.hearts.title": "Choisir les cœurs",
+  "gui.rainbowmod.hearts.normal": "Normal",
+  "gui.rainbowmod.hearts.rainbow": "Arc-en-ciel",
+  "gui.rainbowmod.hearts.half": "Demi-cœur",
+  "gui.rainbowmod.hearts.many": "Beaucoup (50)",
+  "gui.rainbowmod.hearts.count": "Quantité : %s",
+  "gui.rainbowmod.hearts.apply": "Appliquer",
+  "tooltip.rainbowmod.hearts": "Clic droit pour choisir les cœurs"
+}
