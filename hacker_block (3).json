@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:black_dye" }, { "item": "minecraft:lime_dye" },
+    { "item": "minecraft:redstone" }, { "item": "minecraft:iron_ingot" }
+  ],
+  "result": { "item": "rainbowmod:hacker_block", "count": 1 }
+}

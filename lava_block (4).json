@@ -1,6 +1,21 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "rainbowmod:block/lava_block"
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "item": "minecraft:magma_block"
+    },
+    {
+      "item": "minecraft:magma_block"
+    },
+    {
+      "item": "minecraft:magma_block"
+    }
+  ],
+  "result": {
+    "item": "rainbowmod:lava_block",
+    "count": 1
   }
 }

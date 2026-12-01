@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "rainbowmod:block/lava_block"
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rainbowmod:lava_block"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
     }
-  }
+  ]
 }

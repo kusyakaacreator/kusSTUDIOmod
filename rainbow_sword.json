@@ -1,6 +1,23 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "rainbowmod:item/rainbow_sword"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R",
+    "D",
+    "S"
+  ],
+  "key": {
+    "R": {
+      "item": "rainbowmod:rainbow_block"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "rainbowmod:rainbow_sword",
+    "count": 1
   }
 }

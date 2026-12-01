@@ -1,7 +1,19 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "rainbowmod:block/water_block"
-  },
-  "render_type": "minecraft:translucent"
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rainbowmod:water_block"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
 }

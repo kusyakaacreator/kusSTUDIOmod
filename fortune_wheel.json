@@ -1,19 +1,19 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "rainbowmod:block/fortune_wheel"
-    },
-    "facing=east": {
-      "model": "rainbowmod:block/fortune_wheel",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "rainbowmod:block/fortune_wheel",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "rainbowmod:block/fortune_wheel",
-      "y": 270
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rainbowmod:fortune_wheel"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
     }
-  }
+  ]
 }

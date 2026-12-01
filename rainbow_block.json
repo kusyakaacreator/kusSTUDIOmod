@@ -1,1 +1,8 @@
-{ "variants": { "": { "model": "rainbowmod:block/rainbow_block" } } }
+{
+  "type": "minecraft:block",
+  "pools": [ {
+    "rolls": 1.0,
+    "entries": [ { "type": "minecraft:item", "name": "rainbowmod:rainbow_block" } ],
+    "conditions": [ { "condition": "minecraft:survives_explosion" } ]
+  } ]
+}
