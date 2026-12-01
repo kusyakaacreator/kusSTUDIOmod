@@ -2,7 +2,6 @@ package com.example.rainbowmod.client;
 
 import com.example.rainbowmod.RainbowMod;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -12,23 +11,27 @@ public final class HeartRender {
     public static final ResourceLocation WHITE_HEARTS =
             new ResourceLocation(RainbowMod.MODID, "textures/gui/hearts.png");
 
+    /** Стандартная текстура интерфейса игры (там лежат ванильные сердца). */
+    public static final ResourceLocation ICONS =
+            new ResourceLocation("minecraft", "textures/gui/icons.png");
+
     private HeartRender() {}
 
     public static void container(GuiGraphics g, int x, int y) {
         RenderSystem.enableBlend();
-        g.blit(Gui.GUI_ICONS_LOCATION, x, y, 16, 0, 9, 9);
+        g.blit(ICONS, x, y, 16, 0, 9, 9);
     }
 
     /** Обычное красное сердце из стандартной текстуры игры. */
     public static void red(GuiGraphics g, int x, int y, boolean half) {
         RenderSystem.enableBlend();
-        g.blit(Gui.GUI_ICONS_LOCATION, x, y, half ? 61 : 52, 0, 9, 9);
+        g.blit(ICONS, x, y, half ? 61 : 52, 0, 9, 9);
     }
 
     /** Золотое «поглощающее» сердце. */
     public static void absorption(GuiGraphics g, int x, int y, boolean half) {
         RenderSystem.enableBlend();
-        g.blit(Gui.GUI_ICONS_LOCATION, x, y, half ? 169 : 160, 0, 9, 9);
+        g.blit(ICONS, x, y, half ? 169 : 160, 0, 9, 9);
     }
 
     /** Белое сердце, окрашенное в нужный цвет. */

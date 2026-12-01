@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "rainbowmod:block/fortune_wheel"
+    },
+    "facing=east": {
+      "model": "rainbowmod:block/fortune_wheel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rainbowmod:block/fortune_wheel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rainbowmod:block/fortune_wheel",
+      "y": 270
+    }
+  }
+}

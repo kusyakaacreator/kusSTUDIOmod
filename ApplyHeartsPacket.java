@@ -40,7 +40,7 @@ public class ApplyHeartsPacket {
             ItemStack stack = player.getItemInHand(offhand ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
             if (!(stack.getItem() instanceof HeartsItem)) return;
             int v = HeartsData.clampVariant(variant);
-            int n = HeartsData.clampCount(count);
+            int n = HeartsData.normalizeCount(v, count);
             stack.getOrCreateTag().putInt("Variant", v);
             stack.getOrCreateTag().putInt("Count", n);
             HeartsData.apply(player, v, n);

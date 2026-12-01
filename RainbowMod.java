@@ -4,6 +4,7 @@ import com.example.rainbowmod.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -116,6 +117,55 @@ public class RainbowMod {
     public static final RegistryObject<Item> HEARTS = ITEMS.register("hearts",
             () -> new HeartsItem(new Item.Properties().stacksTo(1)));
 
+
+    // ---------------- Версия 1.1.1 ----------------
+
+    // Колесо фортуны (3D-блок)
+    public static final RegistryObject<Block> FORTUNE_WHEEL = BLOCKS.register("fortune_wheel",
+            () -> new FortuneWheelBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final RegistryObject<Item> FORTUNE_WHEEL_ITEM = ITEMS.register("fortune_wheel",
+            () -> new BlockItem(FORTUNE_WHEEL.get(), new Item.Properties()));
+
+    // Камера, паутина, телефон
+    public static final RegistryObject<Item> CAMERA = ITEMS.register("camera",
+            () -> new CameraItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> WEB = ITEMS.register("web",
+            () -> new WebItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> PHONE = ITEMS.register("phone",
+            () -> new PhoneItem(new Item.Properties().stacksTo(1)));
+
+    // Шоколадка Milkey (съедобная)
+    public static final RegistryObject<Item> MILKEY = ITEMS.register("milkey",
+            () -> new Item(new Item.Properties().food(
+                    new FoodProperties.Builder().nutrition(4).saturationMod(0.6f).build())));
+
+    // Купюры
+    public static final RegistryObject<Item> BANKNOTE_10 = ITEMS.register("banknote_10",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BANKNOTE_50 = ITEMS.register("banknote_50",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BANKNOTE_100 = ITEMS.register("banknote_100",
+            () -> new Item(new Item.Properties()));
+
+    // Сёрф (лето) и лыжи (зима)
+    public static final RegistryObject<Item> SURFBOARD_BLUE = ITEMS.register("surfboard_blue",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SURFBOARD_RED = ITEMS.register("surfboard_red",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SURFBOARD_YELLOW = ITEMS.register("surfboard_yellow",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SKIS = ITEMS.register("skis",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    // Игрушка со скином автора
+    public static final RegistryObject<Item> PLUSH = ITEMS.register("plush",
+            () -> new PlushItem(new Item.Properties().stacksTo(1)));
+
     // Предмет-логотип: нужен только как иконка вкладки
     public static final RegistryObject<Item> LOGO_ITEM = ITEMS.register("kusstudio_logo",
             () -> new Item(new Item.Properties()));
@@ -134,6 +184,19 @@ public class RainbowMod {
                         output.accept(RAINBOW_SWORD.get());
                         output.accept(RAINBOW_PICKAXE.get());
                         output.accept(HEARTS.get());
+                        output.accept(CAMERA.get());
+                        output.accept(WEB.get());
+                        output.accept(PHONE.get());
+                        output.accept(MILKEY.get());
+                        output.accept(BANKNOTE_10.get());
+                        output.accept(BANKNOTE_50.get());
+                        output.accept(BANKNOTE_100.get());
+                        output.accept(SURFBOARD_BLUE.get());
+                        output.accept(SURFBOARD_RED.get());
+                        output.accept(SURFBOARD_YELLOW.get());
+                        output.accept(SKIS.get());
+                        output.accept(PLUSH.get());
+                        output.accept(FORTUNE_WHEEL_ITEM.get());
                     })
                     .build());
 

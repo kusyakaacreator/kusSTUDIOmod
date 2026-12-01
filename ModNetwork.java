@@ -20,5 +20,7 @@ public final class ModNetwork {
                 ApplyHeartsPacket::encode, ApplyHeartsPacket::decode, ApplyHeartsPacket::handle);
         CHANNEL.registerMessage(id++, SyncHeartsPacket.class,
                 SyncHeartsPacket::encode, SyncHeartsPacket::decode, SyncHeartsPacket::handle);
+        CHANNEL.registerMessage(id++, WebTogglePacket.class,
+                WebTogglePacket::encode, WebTogglePacket::decode, WebTogglePacket::handle);
     }
 }

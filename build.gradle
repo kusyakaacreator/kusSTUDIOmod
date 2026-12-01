@@ -1,27 +1,79 @@
 plugins {
-    id 'java'
+    id 'eclipse'
+    id 'idea'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-version = '1.0.0-1.20.1'
 group = 'com.example.rainbowmod'
-
+version = project.findProperty('mod_version') ?: '1.1.1'
 base {
-    archivesName = 'kusSTUDIOmod'
+    archivesName = "kusSTUDIOmod-${version}-1.20.1"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                rainbowmod {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {}
+
+        server {
+            args '--nogui'
+        }
+
+        gameTestServer {}
+
+        data {
+            args '--mod', 'rainbowmod', '--all',
+                    '--output', file('src/generated/resources/'),
+                    '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+}
+
+repositories {
+    mavenCentral()
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    minecraft "net.minecraftforge:forge:1.20.1-${project.findProperty('forge_version') ?: '47.2.0'}"
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-jar.finalizedBy('reobfJar')
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'rainbowmod',
+                'Specification-Vendor'    : 'kusSTUDIO',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : 'kusSTUDIOmod',
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'kusSTUDIO'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

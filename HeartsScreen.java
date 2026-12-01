@@ -24,13 +24,17 @@ public class HeartsScreen extends Screen {
     private final InteractionHand hand;
     private int variant;
     private int count;
+    private int lastCount;
     private CountSlider slider;
+    private Button minus;
+    private Button plus;
 
     public HeartsScreen(InteractionHand hand, int variant, int count) {
         super(Component.translatable("gui.rainbowmod.hearts.title"));
         this.hand = hand;
         this.variant = HeartsData.clampVariant(variant);
-        this.count = HeartsData.clampCount(count);
+        this.count = HeartsData.normalizeCount(this.variant, count);
+        this.lastCount = this.variant == HeartsData.HALF ? 10 : this.count;
     }
 
     @Override
@@ -44,17 +48,14 @@ public class HeartsScreen extends Screen {
             final int index = i;
             this.addRenderableWidget(new VariantButton(startX + i * (bw + gap), y, bw, bh, index,
                     () -> this.variant == index,
-                    b -> {
-                        this.variant = index;
-                        if (index == HeartsData.MANY) this.slider.setCount(HeartsData.MAX_COUNT);
-                    }));
+                    b -> selectVariant(index)));
         }
 
         int sy = y + bh + 12;
         this.slider = this.addRenderableWidget(new CountSlider(cx - 90, sy, 180, 20, this.count, c -> this.count = c));
-        this.addRenderableWidget(Button.builder(Component.literal("-"),
+        this.minus = this.addRenderableWidget(Button.builder(Component.literal("-"),
                 b -> this.slider.setCount(this.count - 1)).bounds(cx - 114, sy, 20, 20).build());
-        this.addRenderableWidget(Button.builder(Component.literal("+"),
+        this.plus = this.addRenderableWidget(Button.builder(Component.literal("+"),
                 b -> this.slider.setCount(this.count + 1)).bounds(cx + 94, sy, 20, 20).build());
 
         int by = sy + 30;
@@ -62,10 +63,33 @@ public class HeartsScreen extends Screen {
                 b -> applyAndClose()).bounds(cx - 102, by, 100, 20).build());
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL,
                 b -> this.onClose()).bounds(cx + 2, by, 100, 20).build());
+        refreshCountControls();
+    }
+
+    private void selectVariant(int index) {
+        int previous = this.variant;
+        if (previous != HeartsData.HALF) this.lastCount = this.count;
+        this.variant = index;
+        if (index == HeartsData.HALF) {
+            this.slider.setCount(1);                 // у «полсердца» выбора нет: одно
+        } else if (index == HeartsData.MANY) {
+            this.slider.setCount(HeartsData.MAX_COUNT);
+        } else if (previous == HeartsData.HALF || previous == HeartsData.MANY) {
+            this.slider.setCount(Math.max(this.lastCount, HeartsData.MIN_COUNT));
+        }
+        refreshCountControls();
+    }
+
+    private void refreshCountControls() {
+        boolean enabled = this.variant != HeartsData.HALF;
+        this.slider.active = enabled;
+        this.minus.active = enabled;
+        this.plus.active = enabled;
     }
 
     private void applyAndClose() {
-        ModNetwork.CHANNEL.sendToServer(new ApplyHeartsPacket(variant, count, hand == InteractionHand.OFF_HAND));
+        int c = HeartsData.normalizeCount(variant, count);
+        ModNetwork.CHANNEL.sendToServer(new ApplyHeartsPacket(variant, c, hand == InteractionHand.OFF_HAND));
         this.onClose();
     }
 
