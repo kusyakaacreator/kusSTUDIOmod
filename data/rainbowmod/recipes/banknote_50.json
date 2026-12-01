@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "rainbowmod:banknote_10"
+    },
+    {
+      "item": "rainbowmod:banknote_10"
+    },
+    {
+      "item": "rainbowmod:banknote_10"
+    },
+    {
+      "item": "rainbowmod:banknote_10"
+    },
+    {
+      "item": "rainbowmod:banknote_10"
+    }
+  ],
+  "result": {
+    "item": "rainbowmod:banknote_50",
+    "count": 1
+  }
+}

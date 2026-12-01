@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+logoFile="logo.png"
+
+[[mods]]
+modId="rainbowmod"
+version="1.1.1"
+displayName="kusSTUDIOmod"
+authors="kusSTUDIO"
+description='''kusSTUDIOmod добавляет радужные блоки, предметы, блоки лавы, воды и денег, а также предмет «Сердца».'''
+
+[[dependencies.rainbowmod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.rainbowmod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
