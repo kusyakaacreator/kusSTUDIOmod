@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "rainbowmod:block/money_block"
+    }
+  }
+}
