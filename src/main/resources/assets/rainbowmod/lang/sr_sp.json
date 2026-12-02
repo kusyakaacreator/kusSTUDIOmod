@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Много (50)",
   "gui.rainbowmod.hearts.count": "Количина: %s",
   "gui.rainbowmod.hearts.apply": "Примени",
-  "tooltip.rainbowmod.hearts": "Десни клик за избор срца"
+  "tooltip.rainbowmod.hearts": "Десни клик за избор срца",
+  "block.rainbowmod.protest_sign": "Транспарент за протест",
+  "block.rainbowmod.toy": "Играчка",
+  "item.rainbowmod.spider_web": "Паучина",
+  "item.rainbowmod.amanita": "Мухара",
+  "item.rainbowmod.blue_amanita": "Плава мухара",
+  "item.rainbowmod.banknote": "Новчаница",
+  "item.rainbowmod.hacker_sword": "Хакерски мач",
+  "item.rainbowmod.hacker_pickaxe": "Хакерска пијук",
+  "item.rainbowmod.propeller_cap": "Дечја качкета са елисом",
+  "item.rainbowmod.crown": "Круна",
+  "message.rainbowmod.web_shoot": "Режим: испали паучину",
+  "message.rainbowmod.web_swing": "Режим: љуљај се на паучини",
+  "message.rainbowmod.size": "Величина: ×%s",
+  "message.rainbowmod.toy": "Здраво, хвала што сте преузели мод! Много хвала!",
+  "message.rainbowmod.gameover": "Гејм овер",
+  "tooltip.rainbowmod.web": "ЛДК — промени режим, ДДК — користи",
+  "item.rainbowmod.milkey": "Milkey"
 }

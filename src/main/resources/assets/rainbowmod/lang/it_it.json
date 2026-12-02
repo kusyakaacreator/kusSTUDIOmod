@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Molti (50)",
   "gui.rainbowmod.hearts.count": "Quantità: %s",
   "gui.rainbowmod.hearts.apply": "Applica",
-  "tooltip.rainbowmod.hearts": "Clic destro per scegliere i cuori"
+  "tooltip.rainbowmod.hearts": "Clic destro per scegliere i cuori",
+  "block.rainbowmod.protest_sign": "Cartello di protesta",
+  "block.rainbowmod.toy": "Giocattolo",
+  "item.rainbowmod.spider_web": "Ragnatela",
+  "item.rainbowmod.amanita": "Amanita muscaria",
+  "item.rainbowmod.blue_amanita": "Amanita muscaria blu",
+  "item.rainbowmod.banknote": "Banconota",
+  "item.rainbowmod.hacker_sword": "Spada da hacker",
+  "item.rainbowmod.hacker_pickaxe": "Piccone da hacker",
+  "item.rainbowmod.propeller_cap": "Cappello da bambino con elica",
+  "item.rainbowmod.crown": "Corona",
+  "message.rainbowmod.web_shoot": "Modalità: lancia ragnatela",
+  "message.rainbowmod.web_swing": "Modalità: dondola sulla ragnatela",
+  "message.rainbowmod.size": "Dimensione: ×%s",
+  "message.rainbowmod.toy": "Ciao, grazie per aver scaricato la mod! Grazie mille!",
+  "message.rainbowmod.gameover": "Game Over",
+  "tooltip.rainbowmod.web": "Clic sinistro: cambia modalità, clic destro: usa",
+  "item.rainbowmod.milkey": "Milkey"
 }

@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Много (50)",
   "gui.rainbowmod.hearts.count": "Количество: %s",
   "gui.rainbowmod.hearts.apply": "Применить",
-  "tooltip.rainbowmod.hearts": "ПКМ — выбрать сердца"
+  "tooltip.rainbowmod.hearts": "ПКМ — выбрать сердца",
+  "block.rainbowmod.protest_sign": "Табличка для протестов",
+  "block.rainbowmod.toy": "Игрушка",
+  "item.rainbowmod.spider_web": "Паутина",
+  "item.rainbowmod.amanita": "Мухомор",
+  "item.rainbowmod.blue_amanita": "Синий мухомор",
+  "item.rainbowmod.banknote": "Купюра",
+  "item.rainbowmod.hacker_sword": "Хакерский меч",
+  "item.rainbowmod.hacker_pickaxe": "Хакерская кирка",
+  "item.rainbowmod.propeller_cap": "Детская бейсболка с вентилятором",
+  "item.rainbowmod.crown": "Корона",
+  "message.rainbowmod.web_shoot": "Режим: выстрел паутиной",
+  "message.rainbowmod.web_swing": "Режим: полёт на паутине",
+  "message.rainbowmod.size": "Размер: ×%s",
+  "message.rainbowmod.toy": "Привет, спасибо что скачали мод! Большое спасибо!",
+  "message.rainbowmod.gameover": "Гейм овер",
+  "tooltip.rainbowmod.web": "ЛКМ — сменить режим, ПКМ — использовать",
+  "item.rainbowmod.milkey": "Milkey"
 }

@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Çok (50)",
   "gui.rainbowmod.hearts.count": "Miktar: %s",
   "gui.rainbowmod.hearts.apply": "Uygula",
-  "tooltip.rainbowmod.hearts": "Kalpleri seçmek için sağ tıkla"
+  "tooltip.rainbowmod.hearts": "Kalpleri seçmek için sağ tıkla",
+  "block.rainbowmod.protest_sign": "Protesto Tabelası",
+  "block.rainbowmod.toy": "Oyuncak",
+  "item.rainbowmod.spider_web": "Örümcek Ağı",
+  "item.rainbowmod.amanita": "Sinek Mantarı",
+  "item.rainbowmod.blue_amanita": "Mavi Sinek Mantarı",
+  "item.rainbowmod.banknote": "Banknot",
+  "item.rainbowmod.hacker_sword": "Hacker Kılıcı",
+  "item.rainbowmod.hacker_pickaxe": "Hacker Kazması",
+  "item.rainbowmod.propeller_cap": "Pervaneli Çocuk Şapkası",
+  "item.rainbowmod.crown": "Taç",
+  "message.rainbowmod.web_shoot": "Mod: ağ at",
+  "message.rainbowmod.web_swing": "Mod: ağda sallan",
+  "message.rainbowmod.size": "Boyut: ×%s",
+  "message.rainbowmod.toy": "Merhaba, modu indirdiğiniz için teşekkürler! Çok teşekkürler!",
+  "message.rainbowmod.gameover": "Game Over",
+  "tooltip.rainbowmod.web": "Sol tık — mod değiştir, sağ tık — kullan",
+  "item.rainbowmod.milkey": "Milkey"
 }

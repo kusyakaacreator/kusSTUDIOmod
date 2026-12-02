@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "大量 (50)",
   "gui.rainbowmod.hearts.count": "数量：%s",
   "gui.rainbowmod.hearts.apply": "应用",
-  "tooltip.rainbowmod.hearts": "右键选择爱心"
+  "tooltip.rainbowmod.hearts": "右键选择爱心",
+  "block.rainbowmod.protest_sign": "抗议牌",
+  "block.rainbowmod.toy": "玩具",
+  "item.rainbowmod.spider_web": "蜘蛛网",
+  "item.rainbowmod.amanita": "毒蝇伞",
+  "item.rainbowmod.blue_amanita": "蓝色毒蝇伞",
+  "item.rainbowmod.banknote": "钞票",
+  "item.rainbowmod.hacker_sword": "黑客剑",
+  "item.rainbowmod.hacker_pickaxe": "黑客镐",
+  "item.rainbowmod.propeller_cap": "儿童螺旋桨棒球帽",
+  "item.rainbowmod.crown": "王冠",
+  "message.rainbowmod.web_shoot": "模式：发射蛛网",
+  "message.rainbowmod.web_swing": "模式：蛛网摆荡",
+  "message.rainbowmod.size": "大小：×%s",
+  "message.rainbowmod.toy": "你好，感谢下载这个模组！非常感谢！",
+  "message.rainbowmod.gameover": "游戏结束",
+  "tooltip.rainbowmod.web": "左键切换模式，右键使用",
+  "item.rainbowmod.milkey": "Milkey"
 }

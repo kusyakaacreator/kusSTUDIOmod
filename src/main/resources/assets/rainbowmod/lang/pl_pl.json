@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Dużo (50)",
   "gui.rainbowmod.hearts.count": "Ilość: %s",
   "gui.rainbowmod.hearts.apply": "Zastosuj",
-  "tooltip.rainbowmod.hearts": "Kliknij prawym, aby wybrać serca"
+  "tooltip.rainbowmod.hearts": "Kliknij prawym, aby wybrać serca",
+  "block.rainbowmod.protest_sign": "Tabliczka protestacyjna",
+  "block.rainbowmod.toy": "Zabawka",
+  "item.rainbowmod.spider_web": "Pajęczyna",
+  "item.rainbowmod.amanita": "Muchomor",
+  "item.rainbowmod.blue_amanita": "Niebieski muchomor",
+  "item.rainbowmod.banknote": "Banknot",
+  "item.rainbowmod.hacker_sword": "Miecz hakera",
+  "item.rainbowmod.hacker_pickaxe": "Kilof hakera",
+  "item.rainbowmod.propeller_cap": "Dziecięca czapka ze śmigłem",
+  "item.rainbowmod.crown": "Korona",
+  "message.rainbowmod.web_shoot": "Tryb: strzał pajęczyną",
+  "message.rainbowmod.web_swing": "Tryb: huśtanie na pajęczynie",
+  "message.rainbowmod.size": "Rozmiar: ×%s",
+  "message.rainbowmod.toy": "Cześć, dzięki za pobranie moda! Wielkie dzięki!",
+  "message.rainbowmod.gameover": "Game Over",
+  "tooltip.rainbowmod.web": "LPM — zmień tryb, PPM — użyj",
+  "item.rainbowmod.milkey": "Milkey"
 }

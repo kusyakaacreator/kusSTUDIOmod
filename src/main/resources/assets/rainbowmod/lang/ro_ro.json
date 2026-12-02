@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Multe (50)",
   "gui.rainbowmod.hearts.count": "Cantitate: %s",
   "gui.rainbowmod.hearts.apply": "Aplică",
-  "tooltip.rainbowmod.hearts": "Clic dreapta pentru a alege inimile"
+  "tooltip.rainbowmod.hearts": "Clic dreapta pentru a alege inimile",
+  "block.rainbowmod.protest_sign": "Pancartă de protest",
+  "block.rainbowmod.toy": "Jucărie",
+  "item.rainbowmod.spider_web": "Pânză de păianjen",
+  "item.rainbowmod.amanita": "Muscariță",
+  "item.rainbowmod.blue_amanita": "Muscariță albastră",
+  "item.rainbowmod.banknote": "Bancnotă",
+  "item.rainbowmod.hacker_sword": "Sabie de hacker",
+  "item.rainbowmod.hacker_pickaxe": "Târnăcop de hacker",
+  "item.rainbowmod.propeller_cap": "Șapcă de copii cu elice",
+  "item.rainbowmod.crown": "Coroană",
+  "message.rainbowmod.web_shoot": "Mod: aruncă pânza",
+  "message.rainbowmod.web_swing": "Mod: leagăn pe pânză",
+  "message.rainbowmod.size": "Mărime: ×%s",
+  "message.rainbowmod.toy": "Salut, mulțumesc că ai descărcat modul! Mulțumesc mult!",
+  "message.rainbowmod.gameover": "Game Over",
+  "tooltip.rainbowmod.web": "Clic stânga — schimbă modul, clic dreapta — folosește",
+  "item.rainbowmod.milkey": "Milkey"
 }

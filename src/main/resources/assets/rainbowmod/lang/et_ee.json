@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Palju (50)",
   "gui.rainbowmod.hearts.count": "Kogus: %s",
   "gui.rainbowmod.hearts.apply": "Rakenda",
-  "tooltip.rainbowmod.hearts": "Paremklõps südamete valimiseks"
+  "tooltip.rainbowmod.hearts": "Paremklõps südamete valimiseks",
+  "block.rainbowmod.protest_sign": "Protestitahvel",
+  "block.rainbowmod.toy": "Mänguasi",
+  "item.rainbowmod.spider_web": "Ämblikuvõrk",
+  "item.rainbowmod.amanita": "Kärbseseen",
+  "item.rainbowmod.blue_amanita": "Sinine kärbseseen",
+  "item.rainbowmod.banknote": "Rahatäht",
+  "item.rainbowmod.hacker_sword": "Häkkerimõõk",
+  "item.rainbowmod.hacker_pickaxe": "Häkkerikirka",
+  "item.rainbowmod.propeller_cap": "Lastemüts propelleriga",
+  "item.rainbowmod.crown": "Kroon",
+  "message.rainbowmod.web_shoot": "Režiim: tulista võrku",
+  "message.rainbowmod.web_swing": "Režiim: kiigu võrgul",
+  "message.rainbowmod.size": "Suurus: ×%s",
+  "message.rainbowmod.toy": "Tere, aitäh, et mooduli alla laadisid! Suur tänu!",
+  "message.rainbowmod.gameover": "Game Over",
+  "tooltip.rainbowmod.web": "Vasak klõps — vaheta režiimi, parem — kasuta",
+  "item.rainbowmod.milkey": "Milkey"
 }
