@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=1": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=2": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=3": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=4": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=5": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=6": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=7": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=8": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=9": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=10": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=11": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=12": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=13": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=14": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=15": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=16": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=17": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=18": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=19": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=20": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=21": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=22": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=23": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=24": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=25": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=26": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=27": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=28": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=29": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=30": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=31": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=32": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=33": {
+      "model": "rainbowmod:block/poop_splat"
+    },
+    "age=34": {
+      "model": "rainbowmod:block/poop_splat"
+    }
+  }
+}

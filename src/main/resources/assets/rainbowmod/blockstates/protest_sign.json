@@ -74,6 +74,36 @@
     "facing=west,image=4": {
       "model": "rainbowmod:block/protest_sign_4",
       "y": 270
+    },
+    "facing=north,image=5": {
+      "model": "rainbowmod:block/protest_sign_5"
+    },
+    "facing=east,image=5": {
+      "model": "rainbowmod:block/protest_sign_5",
+      "y": 90
+    },
+    "facing=south,image=5": {
+      "model": "rainbowmod:block/protest_sign_5",
+      "y": 180
+    },
+    "facing=west,image=5": {
+      "model": "rainbowmod:block/protest_sign_5",
+      "y": 270
+    },
+    "facing=north,image=6": {
+      "model": "rainbowmod:block/protest_sign_6"
+    },
+    "facing=east,image=6": {
+      "model": "rainbowmod:block/protest_sign_6",
+      "y": 90
+    },
+    "facing=south,image=6": {
+      "model": "rainbowmod:block/protest_sign_6",
+      "y": 180
+    },
+    "facing=west,image=6": {
+      "model": "rainbowmod:block/protest_sign_6",
+      "y": 270
     }
   }
 }

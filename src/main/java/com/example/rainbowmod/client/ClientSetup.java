@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -34,5 +35,15 @@ public class ClientSetup {
     @SubscribeEvent
     public static void onParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(RainbowMod.CODE_PARTICLE.get(), CodeParticle.Provider::new);
+    }
+
+    @SubscribeEvent
+    public static void onEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(RainbowMod.POOP_PROJECTILE.get(),
+                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
+        event.registerEntityRenderer(RainbowMod.LIGHTNING_PROJECTILE.get(),
+                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
+        event.registerEntityRenderer(RainbowMod.SNOW_PROJECTILE.get(),
+                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
     }
 }

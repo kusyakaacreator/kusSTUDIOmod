@@ -22,12 +22,12 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Табличка для протестов. Картинка (0..4): 0 жители, 1 Корн, 2-4 Хорёк (RU / EN / FR).
+ * Табличка для протестов. Картинки 0..4 и два двуязычных лозунга.
  * ЛКМ по табличке — следующая картинка.
  */
 public class ProtestSignBlock extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final IntegerProperty IMAGE = IntegerProperty.create("image", 0, 4);
+    public static final IntegerProperty IMAGE = IntegerProperty.create("image", 0, 6);
 
     private static final VoxelShape SHAPE_NS = Shapes.or(
             Block.box(7, 0, 7, 9, 16, 9), Block.box(0, 10, 7, 16, 24, 9));

@@ -32,8 +32,8 @@ public class CapEvents {
         if (player.onGround() || player.isInWater() || player.isInLava()
                 || player.getAbilities().flying || player.isFallFlying()) return;
         Vec3 m = player.getDeltaMovement();
-        if (m.y < -0.1) {
-            player.setDeltaMovement(m.x, -0.1, m.z);
+        if (m.y < -0.13) {
+            player.setDeltaMovement(m.x, -0.13, m.z);
             player.fallDistance = 0.0f;
         }
     }

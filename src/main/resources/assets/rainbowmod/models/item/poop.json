@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "rainbowmod:item/poop_brown",
+    "side": "rainbowmod:item/poop_brown",
+    "face": "rainbowmod:item/poop_face"
+  },
+  "display": {
+    "gui": {
+      "rotation": [30, 225, 0],
+      "scale": [0.85, 0.85, 0.85]
+    },
+    "ground": {
+      "translation": [0, 2, 0],
+      "scale": [0.32, 0.32, 0.32]
+    },
+    "thirdperson_righthand": {
+      "rotation": [0, 90, 55],
+      "translation": [0, 2, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 90, 55],
+      "translation": [0, 2, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 90, 25],
+      "translation": [0, 2, 0],
+      "scale": [0.62, 0.62, 0.62]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 90, 25],
+      "translation": [0, 2, 0],
+      "scale": [0.62, 0.62, 0.62]
+    }
+  },
+  "elements": [
+    {
+      "from": [3, 0, 4],
+      "to": [13, 5, 12],
+      "faces": {
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "east": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "up": {"texture": "#side"},
+        "down": {"texture": "#side"}
+      }
+    },
+    {
+      "from": [4, 4, 3],
+      "to": [12, 10, 11],
+      "faces": {
+        "north": {"texture": "#face", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#side"},
+        "east": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "up": {"texture": "#side"},
+        "down": {"texture": "#side"}
+      }
+    },
+    {
+      "from": [5, 9, 4],
+      "to": [11, 14, 10],
+      "faces": {
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "east": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "up": {"texture": "#side"},
+        "down": {"texture": "#side"}
+      }
+    },
+    {
+      "from": [7, 13, 5],
+      "to": [10, 16, 8],
+      "faces": {
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "east": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "up": {"texture": "#side"},
+        "down": {"texture": "#side"}
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import com.example.rainbowmod.network.ModNetwork;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.food.FoodProperties;
@@ -14,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -40,6 +44,44 @@ public class RainbowMod {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<ParticleType<?>> PARTICLES =
             DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, MODID);
+    public static final DeferredRegister<MobEffect> EFFECTS =
+            DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, MODID);
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
+
+    public static final RegistryObject<MobEffect> WEB_BIND =
+            EFFECTS.register("web_bind", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xD6E8E8) {});
+    public static final RegistryObject<MobEffect> BOXING_STUN =
+            EFFECTS.register("boxing_stun", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xF5C842) {});
+    public static final RegistryObject<MobEffect> ICE_FREEZE =
+            EFFECTS.register("ice_freeze", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xA9E8FF) {
+                @Override
+                public boolean isDurationEffectTick(int duration, int amplifier) {
+                    return true;
+                }
+
+                @Override
+                public void applyEffectTick(net.minecraft.world.entity.LivingEntity entity, int amplifier) {
+                    entity.setDeltaMovement(0, 0, 0);
+                }
+            });
+    public static final RegistryObject<MobEffect> SNOW_COVER =
+            EFFECTS.register("snow_cover", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xF5FAFF) {});
+    public static final RegistryObject<EntityType<PoopProjectile>> POOP_PROJECTILE =
+            ENTITY_TYPES.register("poop_projectile", () -> EntityType.Builder
+                    .<PoopProjectile>of(PoopProjectile::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10)
+                    .build(MODID + ":poop_projectile"));
+    public static final RegistryObject<EntityType<LightningProjectile>> LIGHTNING_PROJECTILE =
+            ENTITY_TYPES.register("lightning_projectile", () -> EntityType.Builder
+                    .<LightningProjectile>of(LightningProjectile::new, MobCategory.MISC)
+                    .sized(0.35f, 0.35f).clientTrackingRange(4).updateInterval(10)
+                    .build(MODID + ":lightning_projectile"));
+    public static final RegistryObject<EntityType<SnowShooterProjectile>> SNOW_PROJECTILE =
+            ENTITY_TYPES.register("snow_projectile", () -> EntityType.Builder
+                    .<SnowShooterProjectile>of(SnowShooterProjectile::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10)
+                    .build(MODID + ":snow_projectile"));
 
     // Частицы-«код» для хакерских предметов
     public static final RegistryObject<SimpleParticleType> CODE_PARTICLE =
@@ -161,6 +203,18 @@ public class RainbowMod {
     // ---------------- Новое в 1.1.1: предметы ----------------
 
     // Паутина: ЛКМ — выбрать режим, ПКМ — действие
+    public static final RegistryObject<Block> TEMPORARY_WEB = BLOCKS.register("temporary_web",
+            () -> new TemporaryWebBlock(BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.COBWEB)));
+    public static final RegistryObject<Block> POOP_SPLAT = BLOCKS.register("poop_splat",
+            () -> new PoopSplatBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN).noCollission().noOcclusion().instabreak().replaceable()));
+    public static final RegistryObject<Block> CAGE_TRAP = BLOCKS.register("cage_trap",
+            () -> new CageTrapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.5f).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<Block> CAGE_BAR = BLOCKS.register("cage_bar",
+            () -> new CageBarBlock(BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.IRON_BARS)
+                    .noOcclusion()));
+
     public static final RegistryObject<Item> SPIDER_WEB = ITEMS.register("spider_web",
             () -> new SpiderWebItem(new Item.Properties().stacksTo(1)));
 
@@ -172,6 +226,14 @@ public class RainbowMod {
     public static final RegistryObject<Item> BLUE_AMANITA = ITEMS.register("blue_amanita",
             () -> new SizeMushroomItem(-1, new Item.Properties().food(
                     new FoodProperties.Builder().nutrition(2).saturationMod(0.3f).alwaysEat().build())));
+    public static final RegistryObject<Item> POOP = ITEMS.register("poop",
+            () -> new PoopItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> LIGHTNING = ITEMS.register("lightning",
+            () -> new LightningItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> SNOW_SHOOTER = ITEMS.register("snow_shooter",
+            () -> new SnowShooterItem(new Item.Properties().durability(512)));
+    public static final RegistryObject<Item> CAGE_TRAP_ITEM = ITEMS.register("cage_trap",
+            () -> new BlockItem(CAGE_TRAP.get(), new Item.Properties().stacksTo(16)));
 
     // Шоколадка Milkey (4 укуса)
     public static final RegistryObject<Item> MILKEY = ITEMS.register("milkey",
@@ -201,6 +263,12 @@ public class RainbowMod {
     public static final RegistryObject<Item> CROWN = ITEMS.register("crown",
             () -> new HeadwearItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> BOXING_GLOVE = ITEMS.register("boxing_glove",
+            () -> new BoxingGloveItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> ANGEL_WINGS = ITEMS.register("angel_wings",
+            () -> new AngelWingsItem(new Item.Properties().durability(432)));
+
     // Предмет-логотип: нужен только как иконка вкладки
     public static final RegistryObject<Item> LOGO_ITEM = ITEMS.register("kusstudio_logo",
             () -> new Item(new Item.Properties()));
@@ -224,12 +292,18 @@ public class RainbowMod {
                         output.accept(SPIDER_WEB.get());
                         output.accept(AMANITA.get());
                         output.accept(BLUE_AMANITA.get());
+                        output.accept(POOP.get());
+                        output.accept(LIGHTNING.get());
+                        output.accept(SNOW_SHOOTER.get());
+                        output.accept(CAGE_TRAP_ITEM.get());
                         output.accept(MILKEY.get());
                         output.accept(BANKNOTE.get());
                         output.accept(HACKER_SWORD.get());
                         output.accept(HACKER_PICKAXE.get());
                         output.accept(PROPELLER_CAP.get());
                         output.accept(CROWN.get());
+                        output.accept(BOXING_GLOVE.get());
+                        output.accept(ANGEL_WINGS.get());
                     })
                     .build());
 
@@ -239,6 +313,8 @@ public class RainbowMod {
         ITEMS.register(bus);
         TABS.register(bus);
         PARTICLES.register(bus);
+        EFFECTS.register(bus);
+        ENTITY_TYPES.register(bus);
         bus.addListener(this::commonSetup);
     }
 

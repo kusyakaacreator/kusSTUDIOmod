@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "rainbowmod:item/lightning",
+    "bolt": "rainbowmod:item/lightning"
+  },
+  "display": {
+    "gui": {"rotation": [30, 225, 0], "scale": [1.1, 1.1, 1.1]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.35, 0.35, 0.35]},
+    "thirdperson_righthand": {"rotation": [0, 0, 35], "translation": [0, 2, 0], "scale": [0.65, 0.65, 0.65]},
+    "thirdperson_lefthand": {"rotation": [0, 0, 35], "translation": [0, 2, 0], "scale": [0.65, 0.65, 0.65]},
+    "firstperson_righthand": {"rotation": [0, 0, 35], "translation": [0, 2, 0], "scale": [0.72, 0.72, 0.72]},
+    "firstperson_lefthand": {"rotation": [0, 0, 35], "translation": [0, 2, 0], "scale": [0.72, 0.72, 0.72]}
+  },
+  "elements": [
+    {
+      "from": [5, 12, 4], "to": [12, 16, 12],
+      "faces": {"north":{"texture":"#bolt"},"south":{"texture":"#bolt"},"east":{"texture":"#bolt"},"west":{"texture":"#bolt"},"up":{"texture":"#bolt"},"down":{"texture":"#bolt"}}
+    },
+    {
+      "from": [4, 8, 4], "to": [11, 12, 12],
+      "faces": {"north":{"texture":"#bolt"},"south":{"texture":"#bolt"},"east":{"texture":"#bolt"},"west":{"texture":"#bolt"},"up":{"texture":"#bolt"},"down":{"texture":"#bolt"}}
+    },
+    {
+      "from": [6, 4, 4], "to": [13, 8, 12],
+      "faces": {"north":{"texture":"#bolt"},"south":{"texture":"#bolt"},"east":{"texture":"#bolt"},"west":{"texture":"#bolt"},"up":{"texture":"#bolt"},"down":{"texture":"#bolt"}}
+    },
+    {
+      "from": [3, 0, 4], "to": [10, 4, 12],
+      "faces": {"north":{"texture":"#bolt"},"south":{"texture":"#bolt"},"east":{"texture":"#bolt"},"west":{"texture":"#bolt"},"up":{"texture":"#bolt"},"down":{"texture":"#bolt"}}
+    }
+  ]
+}

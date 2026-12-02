@@ -23,7 +23,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Игрушка со скином автора. ПКМ — она «говорит». */
 public class ToyBlock extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 16, 13);
+    private static final VoxelShape SHAPE_NS = Block.box(3, 0, 2, 13, 12, 14);
+    private static final VoxelShape SHAPE_EW = Block.box(2, 0, 3, 14, 12, 13);
 
     public ToyBlock(Properties properties) {
         super(properties);
@@ -42,7 +43,8 @@ public class ToyBlock extends Block {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        Direction direction = state.getValue(FACING);
+        return direction == Direction.NORTH || direction == Direction.SOUTH ? SHAPE_NS : SHAPE_EW;
     }
 
     @Override

@@ -21,7 +21,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -38,7 +37,7 @@ import java.util.List;
  */
 public class SpiderWebItem extends Item {
     public static final String MODE_TAG = "WebMode";
-    private static final double RANGE = 32.0;
+    private static final double RANGE = 40.0;
 
     public SpiderWebItem(Properties properties) {
         super(properties);
@@ -106,6 +105,8 @@ public class SpiderWebItem extends Item {
                 player.setDeltaMovement(motion.x, motion.y + 0.15, motion.z);
                 player.hurtMarked = true;
                 player.fallDistance = 0.0f;
+                player.startFallFlying();
+                player.getPersistentData().putInt("rainbowmod_web_flight", 12);
             }
         } else {
             // Выстрел: оставляем паутину на месте попадания
@@ -113,13 +114,16 @@ public class SpiderWebItem extends Item {
             if (target != null) {
                 pos = target.blockPosition();
                 if (target instanceof LivingEntity living) {
-                    living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));
+                    living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 5));
+                    if (living instanceof Player) {
+                        living.addEffect(new MobEffectInstance(RainbowMod.WEB_BIND.get(), 300, 0, false, false, true));
+                    }
                 }
             } else {
                 pos = blockHit.getBlockPos().relative(blockHit.getDirection());
             }
             if (level.getBlockState(pos).isAir()) {
-                level.setBlock(pos, Blocks.COBWEB.defaultBlockState(), 3);
+                level.setBlock(pos, RainbowMod.TEMPORARY_WEB.get().defaultBlockState(), 3);
             }
         }
 

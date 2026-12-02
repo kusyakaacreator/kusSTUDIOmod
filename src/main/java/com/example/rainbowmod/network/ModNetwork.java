@@ -6,7 +6,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
-    private static final String PROTOCOL = "1";
+    private static final String PROTOCOL = "2";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(RainbowMod.MODID, "main"),
@@ -24,5 +24,19 @@ public final class ModNetwork {
                 ToggleWebModePacket::encode, ToggleWebModePacket::decode, ToggleWebModePacket::handle);
         CHANNEL.registerMessage(id++, SyncSizePacket.class,
                 SyncSizePacket::encode, SyncSizePacket::decode, SyncSizePacket::handle);
+        CHANNEL.registerMessage(id++, ToyMessagePacket.class,
+                ToyMessagePacket::encode, ToyMessagePacket::decode, ToyMessagePacket::handle);
+        CHANNEL.registerMessage(id++, ChangePunchRangePacket.class,
+                ChangePunchRangePacket::encode, ChangePunchRangePacket::decode, ChangePunchRangePacket::handle);
+        CHANNEL.registerMessage(id++, ChangeSnowModePacket.class,
+                ChangeSnowModePacket::encode, ChangeSnowModePacket::decode, ChangeSnowModePacket::handle);
+        CHANNEL.registerMessage(id++, SnowCoverPacket.class,
+                SnowCoverPacket::encode, SnowCoverPacket::decode, SnowCoverPacket::handle);
+        CHANNEL.registerMessage(id++, ClearSnowCoverPacket.class,
+                ClearSnowCoverPacket::encode, ClearSnowCoverPacket::decode, ClearSnowCoverPacket::handle);
+        CHANNEL.registerMessage(id++, LockpickAttemptPacket.class,
+                LockpickAttemptPacket::encode, LockpickAttemptPacket::decode, LockpickAttemptPacket::handle);
+        CHANNEL.registerMessage(id++, LockpickStatePacket.class,
+                LockpickStatePacket::encode, LockpickStatePacket::decode, LockpickStatePacket::handle);
     }
 }
