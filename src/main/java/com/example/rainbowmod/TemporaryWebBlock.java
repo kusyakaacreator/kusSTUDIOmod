@@ -3,11 +3,11 @@ package com.example.rainbowmod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.CobwebBlock;
+import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-public class TemporaryWebBlock extends CobwebBlock {
+public class TemporaryWebBlock extends WebBlock {
     private static final int LIFETIME_TICKS = 50 * 20;
 
     public TemporaryWebBlock(BlockBehaviour.Properties properties) {

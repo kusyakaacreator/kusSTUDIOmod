@@ -11,7 +11,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public class PoopSplatBlock extends Block {
-    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 34);
+    private static final int MAX_AGE = 34;
+    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
     private static final int TICK_INTERVAL = 20;
 
     public PoopSplatBlock(BlockBehaviour.Properties properties) {
@@ -35,7 +36,7 @@ public class PoopSplatBlock extends Block {
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!level.getBlockState(pos).is(this)) return;
-        if (state.getValue(AGE) >= AGE.getMaxValue()) {
+        if (state.getValue(AGE) >= MAX_AGE) {
             level.destroyBlock(pos, false);
             return;
         }
