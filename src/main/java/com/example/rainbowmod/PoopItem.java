@@ -23,8 +23,8 @@ public class PoopItem extends Item implements LeftClickItem {
 
     @Override
     public void onLeftClick(ServerPlayer player, ItemStack stack) {
-        if (player.serverLevel() instanceof ServerLevel serverLevel
-                && !player.getCooldowns().isOnCooldown(this)) {
+        ServerLevel serverLevel = player.serverLevel();
+        if (!player.getCooldowns().isOnCooldown(this)) {
             PoopProjectile projectile = new PoopProjectile(serverLevel, player);
             projectile.shootFromRotation(player, player.getXRot(), player.getYRot(),
                     -20.0f, 1.4f, 1.0f);

@@ -25,8 +25,8 @@ public class LightningItem extends Item implements LeftClickItem {
 
     @Override
     public void onLeftClick(ServerPlayer player, ItemStack stack) {
-        if (player.serverLevel() instanceof ServerLevel serverLevel
-                && !player.getCooldowns().isOnCooldown(this)) {
+        ServerLevel serverLevel = player.serverLevel();
+        if (!player.getCooldowns().isOnCooldown(this)) {
             LightningProjectile projectile = new LightningProjectile(serverLevel, player);
             projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 2.2f, 0.0f);
             serverLevel.addFreshEntity(projectile);

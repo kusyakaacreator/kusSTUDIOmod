@@ -54,8 +54,8 @@ public class BoxingGloveItem extends Item implements LeftClickItem {
 
     @Override
     public void onLeftClick(ServerPlayer player, ItemStack stack) {
-        if (player.serverLevel() instanceof ServerLevel serverLevel
-                && !player.getCooldowns().isOnCooldown(this)) {
+        ServerLevel serverLevel = player.serverLevel();
+        if (!player.getCooldowns().isOnCooldown(this)) {
             Level level = serverLevel;
             Vec3 eye = player.getEyePosition();
             Vec3 end = eye.add(player.getLookAngle().scale(4.0));
