@@ -114,8 +114,8 @@ public final class PrisonManager {
         attempts--;
         data.putInt(ATTEMPTS, attempts);
         if (attempts <= 0) {
-            data.putLong(RELEASE, player.serverLevel().getGameTime() + 20L * 150);
-            sendState(player, false, 0, 20 * 150);
+            data.putLong(RELEASE, player.serverLevel().getGameTime() + 20L * 100);
+            sendState(player, false, 0, 20 * 100);
         } else {
             data.putLong(START, player.serverLevel().getGameTime());
             sendState(player, true, attempts, 0);

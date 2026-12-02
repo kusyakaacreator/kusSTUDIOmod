@@ -81,7 +81,7 @@ public class BoxingGloveItem extends Item implements LeftClickItem {
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 0.8f, 0.8f);
-            player.getCooldowns().addCooldown(this, 100);
+            player.getCooldowns().addCooldown(this, 30);
         }
     }
 

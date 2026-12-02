@@ -32,7 +32,7 @@ public class PoopItem extends Item implements LeftClickItem {
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.SLIME_BLOCK_PLACE, SoundSource.PLAYERS, 0.8f, 0.8f);
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            player.getCooldowns().addCooldown(this, 100);
+            player.getCooldowns().addCooldown(this, 30);
         }
     }
 

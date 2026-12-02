@@ -33,7 +33,7 @@ public class LightningItem extends Item implements LeftClickItem {
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 0.8f, 1.1f);
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            player.getCooldowns().addCooldown(this, 100);
+            player.getCooldowns().addCooldown(this, 30);
         }
     }
 }

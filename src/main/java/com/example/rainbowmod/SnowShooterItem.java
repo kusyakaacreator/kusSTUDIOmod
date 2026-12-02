@@ -49,7 +49,7 @@ public class SnowShooterItem extends Item implements LeftClickItem {
             fire(player, mode == 1, false);
         }
         if (!player.getAbilities().instabuild) stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(InteractionHand.MAIN_HAND));
-        player.getCooldowns().addCooldown(this, 100);
+        player.getCooldowns().addCooldown(this, 30);
     }
 
     public static void fire(ServerPlayer player, boolean ice, boolean volley) {
