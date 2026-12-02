@@ -1,0 +1,208 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "rainbowmod:item/milkey_foil",
+    "front": "rainbowmod:item/milkey_wrapper",
+    "foil": "rainbowmod:item/milkey_foil",
+    "choc": "rainbowmod:item/milkey_choc"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.35,
+        1.35,
+        1.35
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.6400000000000001,
+        0.6400000000000001,
+        0.6400000000000001
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.04,
+        1.04,
+        1.04
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        1,
+        6.5
+      ],
+      "to": [
+        12,
+        9,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            6.8571,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#front",
+          "uv": [
+            0,
+            6.8571,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#foil"
+        },
+        "west": {
+          "texture": "#foil"
+        },
+        "up": {
+          "texture": "#foil"
+        },
+        "down": {
+          "texture": "#foil"
+        }
+      }
+    },
+    {
+      "from": [
+        4.4,
+        9,
+        6.9
+      ],
+      "to": [
+        11.6,
+        14,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#choc"
+        },
+        "south": {
+          "texture": "#choc"
+        },
+        "east": {
+          "texture": "#choc"
+        },
+        "west": {
+          "texture": "#choc"
+        },
+        "up": {
+          "texture": "#choc"
+        },
+        "down": {
+          "texture": "#choc"
+        }
+      }
+    }
+  ]
+}

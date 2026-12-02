@@ -1,0 +1,11 @@
+{
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "rainbowmod:item/crown_gui"
+  },
+  "perspectives": {
+    "head": {
+      "parent": "rainbowmod:item/crown_head"
+    }
+  }
+}

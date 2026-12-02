@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "rainbowmod:block/toy"
+    },
+    "facing=east": {
+      "model": "rainbowmod:block/toy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rainbowmod:block/toy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rainbowmod:block/toy",
+      "y": 270
+    }
+  }
+}

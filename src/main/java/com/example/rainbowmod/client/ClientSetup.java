@@ -4,6 +4,7 @@ import com.example.rainbowmod.RainbowMod;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -13,11 +14,25 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        // Переключает 3D-модель сердца в зависимости от выбранной вариации (NBT "Variant")
-        event.enqueueWork(() -> ItemProperties.register(
-                RainbowMod.HEARTS.get(),
-                new ResourceLocation(RainbowMod.MODID, "variant"),
-                (stack, level, entity, seed) ->
-                        stack.hasTag() ? (float) stack.getTag().getInt("Variant") : 0f));
+        event.enqueueWork(() -> {
+            // Переключает 3D-модель сердца в зависимости от выбранной вариации (NBT "Variant")
+            ItemProperties.register(
+                    RainbowMod.HEARTS.get(),
+                    new ResourceLocation(RainbowMod.MODID, "variant"),
+                    (stack, level, entity, seed) ->
+                            stack.hasTag() ? (float) stack.getTag().getInt("Variant") : 0f);
+
+            // Крутящийся вентилятор на бейсболке: 4 кадра, меняются по времени
+            ItemProperties.register(
+                    RainbowMod.PROPELLER_CAP.get(),
+                    new ResourceLocation(RainbowMod.MODID, "spin"),
+                    (stack, level, entity, seed) ->
+                            ((System.currentTimeMillis() / 70L) % 4L) / 4.0f);
+        });
+    }
+
+    @SubscribeEvent
+    public static void onParticles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(RainbowMod.CODE_PARTICLE.get(), CodeParticle.Provider::new);
     }
 }

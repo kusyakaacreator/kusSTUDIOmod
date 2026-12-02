@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Many (50)",
   "gui.rainbowmod.hearts.count": "Amount: %s",
   "gui.rainbowmod.hearts.apply": "Apply",
-  "tooltip.rainbowmod.hearts": "Right-click to choose hearts"
+  "tooltip.rainbowmod.hearts": "Right-click to choose hearts",
+  "block.rainbowmod.protest_sign": "Protest Sign",
+  "block.rainbowmod.toy": "Toy",
+  "item.rainbowmod.spider_web": "Spider Web",
+  "item.rainbowmod.amanita": "Fly Agaric",
+  "item.rainbowmod.blue_amanita": "Blue Fly Agaric",
+  "item.rainbowmod.banknote": "Banknote",
+  "item.rainbowmod.hacker_sword": "Hacker Sword",
+  "item.rainbowmod.hacker_pickaxe": "Hacker Pickaxe",
+  "item.rainbowmod.propeller_cap": "Kids' Propeller Cap",
+  "item.rainbowmod.crown": "Crown",
+  "message.rainbowmod.web_shoot": "Mode: shoot web",
+  "message.rainbowmod.web_swing": "Mode: swing on web",
+  "message.rainbowmod.size": "Size: ×%s",
+  "message.rainbowmod.toy": "Hi, thanks for downloading the mod! Thank you so much!",
+  "message.rainbowmod.gameover": "Game Over",
+  "tooltip.rainbowmod.web": "LMB — switch mode, RMB — use",
+  "item.rainbowmod.milkey": "Milkey"
 }

@@ -16,5 +16,22 @@
   "gui.rainbowmod.hearts.many": "Muchos (50)",
   "gui.rainbowmod.hearts.count": "Cantidad: %s",
   "gui.rainbowmod.hearts.apply": "Aplicar",
-  "tooltip.rainbowmod.hearts": "Clic derecho para elegir corazones"
+  "tooltip.rainbowmod.hearts": "Clic derecho para elegir corazones",
+  "block.rainbowmod.protest_sign": "Pancarta de protesta",
+  "block.rainbowmod.toy": "Juguete",
+  "item.rainbowmod.spider_web": "Telaraña",
+  "item.rainbowmod.amanita": "Amanita muscaria",
+  "item.rainbowmod.blue_amanita": "Amanita muscaria azul",
+  "item.rainbowmod.banknote": "Billete",
+  "item.rainbowmod.hacker_sword": "Espada de hacker",
+  "item.rainbowmod.hacker_pickaxe": "Pico de hacker",
+  "item.rainbowmod.propeller_cap": "Gorra infantil con hélice",
+  "item.rainbowmod.crown": "Corona",
+  "message.rainbowmod.web_shoot": "Modo: lanzar telaraña",
+  "message.rainbowmod.web_swing": "Modo: balancearse en la telaraña",
+  "message.rainbowmod.size": "Tamaño: ×%s",
+  "message.rainbowmod.toy": "¡Hola, gracias por descargar el mod! ¡Muchas gracias!",
+  "message.rainbowmod.gameover": "Game Over",
+  "tooltip.rainbowmod.web": "Clic izquierdo: cambiar modo, clic derecho: usar",
+  "item.rainbowmod.milkey": "Milkey"
 }

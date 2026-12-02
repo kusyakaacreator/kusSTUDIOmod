@@ -5,10 +5,11 @@ logoFile="logo.png"
 
 [[mods]]
 modId="rainbowmod"
-version="1.1.0"
+version="${modVersion}"
 displayName="kusSTUDIOmod"
 authors="kusSTUDIO"
-description='''kusSTUDIOmod добавляет радужные блоки, предметы, блоки лавы, воды и денег, а также предмет «Сердца».'''
+description='''kusSTUDIOmod v${modVersion}
+Радужные и хакерские блоки и инструменты, блоки лавы, воды и денег, сердца, паутина, мухоморы, шоколадка Milkey, купюры, табличка для протестов, игрушка, корона и бейсболка с вентилятором.'''
 
 [[dependencies.rainbowmod]]
     modId="forge"

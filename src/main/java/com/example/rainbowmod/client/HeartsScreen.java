@@ -25,12 +25,14 @@ public class HeartsScreen extends Screen {
     private int variant;
     private int count;
     private CountSlider slider;
+    private Button minusButton;
+    private Button plusButton;
 
     public HeartsScreen(InteractionHand hand, int variant, int count) {
         super(Component.translatable("gui.rainbowmod.hearts.title"));
         this.hand = hand;
         this.variant = HeartsData.clampVariant(variant);
-        this.count = HeartsData.clampCount(count);
+        this.count = HeartsData.normalizeCount(this.variant, count);
     }
 
     @Override
@@ -47,14 +49,16 @@ public class HeartsScreen extends Screen {
                     b -> {
                         this.variant = index;
                         if (index == HeartsData.MANY) this.slider.setCount(HeartsData.MAX_COUNT);
+                        if (index == HeartsData.HALF) this.slider.setCount(1);
+                        refreshControls();
                     }));
         }
 
         int sy = y + bh + 12;
         this.slider = this.addRenderableWidget(new CountSlider(cx - 90, sy, 180, 20, this.count, c -> this.count = c));
-        this.addRenderableWidget(Button.builder(Component.literal("-"),
+        this.minusButton = this.addRenderableWidget(Button.builder(Component.literal("-"),
                 b -> this.slider.setCount(this.count - 1)).bounds(cx - 114, sy, 20, 20).build());
-        this.addRenderableWidget(Button.builder(Component.literal("+"),
+        this.plusButton = this.addRenderableWidget(Button.builder(Component.literal("+"),
                 b -> this.slider.setCount(this.count + 1)).bounds(cx + 94, sy, 20, 20).build());
 
         int by = sy + 30;
@@ -62,6 +66,16 @@ public class HeartsScreen extends Screen {
                 b -> applyAndClose()).bounds(cx - 102, by, 100, 20).build());
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL,
                 b -> this.onClose()).bounds(cx + 2, by, 100, 20).build());
+        refreshControls();
+    }
+
+    /** У «Полсердца» выбрать количество нельзя: всегда 1. */
+    private void refreshControls() {
+        boolean locked = this.variant == HeartsData.HALF;
+        if (locked) this.slider.setCount(1);
+        this.slider.active = !locked;
+        this.minusButton.active = !locked;
+        this.plusButton.active = !locked;
     }
 
     private void applyAndClose() {

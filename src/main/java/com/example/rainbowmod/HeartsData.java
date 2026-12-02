@@ -27,14 +27,17 @@ public final class HeartsData {
     public static int clampVariant(int v) { return Math.max(0, Math.min(3, v)); }
     public static int clampCount(int c) { return Math.max(MIN_COUNT, Math.min(MAX_COUNT, c)); }
 
+    /** У варианта «Полсердца» количество всегда 1 (одно полсердца). */
+    public static int normalizeCount(int variant, int c) { return variant == HALF ? 1 : clampCount(c); }
+
     /** Максимальное здоровье: обычные сердца = 2 HP каждое, «полсердца» = 1 HP каждое. */
     public static float targetMaxHealth(int variant, int count) {
-        return variant == HALF ? count : count * 2f;
+        return variant == HALF ? 1f : count * 2f;
     }
 
     public static void apply(ServerPlayer player, int variant, int count) {
         variant = clampVariant(variant);
-        count = clampCount(count);
+        count = normalizeCount(variant, count);
         CompoundTag tag = new CompoundTag();
         tag.putInt("Variant", variant);
         tag.putInt("Count", count);
@@ -49,7 +52,7 @@ public final class HeartsData {
         if (!data.contains(TAG, 10)) return;
         CompoundTag tag = data.getCompound(TAG);
         int variant = clampVariant(tag.getInt("Variant"));
-        int count = clampCount(tag.getInt("Count"));
+        int count = normalizeCount(variant, tag.getInt("Count"));
         applyMaxHealth(player, variant, count, heal);
         sync(player);
     }
@@ -76,11 +79,11 @@ public final class HeartsData {
         SyncHeartsPacket pkt;
         if (data.contains(TAG, 10)) {
             CompoundTag tag = data.getCompound(TAG);
-            pkt = new SyncHeartsPacket(true, clampVariant(tag.getInt("Variant")), clampCount(tag.getInt("Count")));
+            pkt = new SyncHeartsPacket(true, clampVariant(tag.getInt("Variant")),
+                    normalizeCount(clampVariant(tag.getInt("Variant")), tag.getInt("Count")));
         } else {
             pkt = new SyncHeartsPacket(false, 0, 10);
         }
         ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), pkt);
     }
 }
-

@@ -1,9 +1,12 @@
 package com.example.rainbowmod;
 
 import com.example.rainbowmod.network.ModNetwork;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -19,6 +22,7 @@ import net.minecraftforge.common.ForgeTier;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -34,6 +38,19 @@ public class RainbowMod {
             DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES =
+            DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, MODID);
+
+    // Частицы-«код» для хакерских предметов
+    public static final RegistryObject<SimpleParticleType> CODE_PARTICLE =
+            PARTICLES.register("code", () -> new SimpleParticleType(false));
+
+    /** Версия мода (берётся из mods.toml, а туда она попадает из build.gradle). */
+    public static String version() {
+        return ModList.get().getModContainerById(MODID)
+                .map(c -> c.getModInfo().getVersion().toString())
+                .orElse("?");
+    }
 
     // ---------------- Блоки ----------------
 
@@ -116,6 +133,74 @@ public class RainbowMod {
     public static final RegistryObject<Item> HEARTS = ITEMS.register("hearts",
             () -> new HeartsItem(new Item.Properties().stacksTo(1)));
 
+
+    // ---------------- Новое в 1.1.1: блоки ----------------
+
+    // Табличка для протестов (ЛКМ по ней меняет картинку)
+    public static final RegistryObject<Block> PROTEST_SIGN = BLOCKS.register("protest_sign",
+            () -> new ProtestSignBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(1.0f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final RegistryObject<Item> PROTEST_SIGN_ITEM = ITEMS.register("protest_sign",
+            () -> new BlockItem(PROTEST_SIGN.get(), new Item.Properties()));
+
+    // Игрушка со скином автора (ПКМ — говорит)
+    public static final RegistryObject<Block> TOY = BLOCKS.register("toy",
+            () -> new ToyBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(0.5f)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion()));
+
+    public static final RegistryObject<Item> TOY_ITEM = ITEMS.register("toy",
+            () -> new BlockItem(TOY.get(), new Item.Properties()));
+
+    // ---------------- Новое в 1.1.1: предметы ----------------
+
+    // Паутина: ЛКМ — выбрать режим, ПКМ — действие
+    public static final RegistryObject<Item> SPIDER_WEB = ITEMS.register("spider_web",
+            () -> new SpiderWebItem(new Item.Properties().stacksTo(1)));
+
+    // Мухомор (красный): увеличивает. Синий мухомор: уменьшает.
+    public static final RegistryObject<Item> AMANITA = ITEMS.register("amanita",
+            () -> new SizeMushroomItem(1, new Item.Properties().food(
+                    new FoodProperties.Builder().nutrition(2).saturationMod(0.3f).alwaysEat().build())));
+
+    public static final RegistryObject<Item> BLUE_AMANITA = ITEMS.register("blue_amanita",
+            () -> new SizeMushroomItem(-1, new Item.Properties().food(
+                    new FoodProperties.Builder().nutrition(2).saturationMod(0.3f).alwaysEat().build())));
+
+    // Шоколадка Milkey (4 укуса)
+    public static final RegistryObject<Item> MILKEY = ITEMS.register("milkey",
+            () -> new MilkeyItem(new Item.Properties().durability(4).food(
+                    new FoodProperties.Builder().nutrition(4).saturationMod(0.5f).alwaysEat().build())));
+
+    // 3D-купюра
+    public static final RegistryObject<Item> BANKNOTE = ITEMS.register("banknote",
+            () -> new Item(new Item.Properties()));
+
+    // Хакерские инструменты
+    public static final ForgeTier HACKER_TIER = new ForgeTier(
+            3, 2000, 8.0f, 3.5f, 20,
+            BlockTags.NEEDS_DIAMOND_TOOL,
+            () -> Ingredient.of(RainbowMod.HACKER_BLOCK_ITEM.get()));
+
+    public static final RegistryObject<Item> HACKER_SWORD = ITEMS.register("hacker_sword",
+            () -> new HackerSwordItem(HACKER_TIER, 3, -2.4f, new Item.Properties()));
+
+    public static final RegistryObject<Item> HACKER_PICKAXE = ITEMS.register("hacker_pickaxe",
+            () -> new HackerPickaxeItem(HACKER_TIER, 1, -2.8f, new Item.Properties()));
+
+    // Головные уборы
+    public static final RegistryObject<Item> PROPELLER_CAP = ITEMS.register("propeller_cap",
+            () -> new HeadwearItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> CROWN = ITEMS.register("crown",
+            () -> new HeadwearItem(new Item.Properties().stacksTo(1)));
+
     // Предмет-логотип: нужен только как иконка вкладки
     public static final RegistryObject<Item> LOGO_ITEM = ITEMS.register("kusstudio_logo",
             () -> new Item(new Item.Properties()));
@@ -123,7 +208,7 @@ public class RainbowMod {
     // Своя вкладка "KusStudioYT" в творческом режиме
     public static final RegistryObject<CreativeModeTab> KUS_TAB = TABS.register("kusstudioyt",
             () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.rainbowmod.kusstudioyt"))
+                    .title(Component.translatable("itemGroup.rainbowmod.kusstudioyt").append(Component.literal(" v" + version())))
                     .icon(() -> new ItemStack(LOGO_ITEM.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(RAINBOW_BLOCK_ITEM.get());
@@ -134,6 +219,17 @@ public class RainbowMod {
                         output.accept(RAINBOW_SWORD.get());
                         output.accept(RAINBOW_PICKAXE.get());
                         output.accept(HEARTS.get());
+                        output.accept(PROTEST_SIGN_ITEM.get());
+                        output.accept(TOY_ITEM.get());
+                        output.accept(SPIDER_WEB.get());
+                        output.accept(AMANITA.get());
+                        output.accept(BLUE_AMANITA.get());
+                        output.accept(MILKEY.get());
+                        output.accept(BANKNOTE.get());
+                        output.accept(HACKER_SWORD.get());
+                        output.accept(HACKER_PICKAXE.get());
+                        output.accept(PROPELLER_CAP.get());
+                        output.accept(CROWN.get());
                     })
                     .build());
 
@@ -142,6 +238,7 @@ public class RainbowMod {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        PARTICLES.register(bus);
         bus.addListener(this::commonSetup);
     }
 
