@@ -40,6 +40,8 @@ The reobfuscated mod JAR is written to `build/libs/`.
 - New: King's Sword, Fallen King's Sword (summons two Fallen Knights, infection), Fallen King's Helmet, Jester's Staff (minions, confetti volley, deadly joke).
 - New mobs: Fallen Knight (two death animations) and Jester's minions (pig, toad, lizard).
 
+- Phone: right-click opens it (slides up); arrows select apps, Enter opens. Messenger and wallpaper themes (incl. cornfield) work, other apps show "Not available yet". Left-click sets the contact nickname and canned replies.
+
 ## New in 1.3.2
 
 - Removed the protest sign. Left and right mouse buttons are swapped for the web, boxing glove, snow shooter, poop and lightning.

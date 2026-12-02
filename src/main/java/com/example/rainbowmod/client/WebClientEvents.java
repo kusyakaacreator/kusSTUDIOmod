@@ -25,6 +25,10 @@ public class WebClientEvents {
             event.setCanceled(true);
             event.setSwingHand(false);
             ModNetwork.CHANNEL.sendToServer(new LeftClickPacket());
+        } else if (mc.player.getMainHandItem().is(RainbowMod.PHONE.get())) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            PhoneSetupScreen.open();
         } else if (mc.player.getMainHandItem().is(RainbowMod.TOY_ITEM.get())) {
             event.setCanceled(true);
             event.setSwingHand(false);

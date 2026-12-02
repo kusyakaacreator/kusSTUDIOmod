@@ -315,6 +315,9 @@ public class RainbowMod {
     public static final RegistryObject<Item> JESTER_HEAD_ITEM = ITEMS.register("jester_head",
             () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Item> PHONE = ITEMS.register("phone",
+            () -> new PhoneItem(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> ANGEL_WINGS = ITEMS.register("angel_wings",
             () -> new AngelWingsItem(new Item.Properties().durability(432)));
 
@@ -357,6 +360,7 @@ public class RainbowMod {
                         output.accept(FALLEN_KING_SWORD.get());
                         output.accept(FALLEN_KING_HELMET.get());
                         output.accept(JESTER_STAFF.get());
+                        output.accept(PHONE.get());
                     })
                     .build());
 
