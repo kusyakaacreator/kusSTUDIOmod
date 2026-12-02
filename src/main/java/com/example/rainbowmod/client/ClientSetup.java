@@ -40,10 +40,25 @@ public class ClientSetup {
     @SubscribeEvent
     public static void onEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(RainbowMod.POOP_PROJECTILE.get(),
-                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
+                context -> new Model3DProjectileRenderer<>(context, 0.9f, 25.0f));
         event.registerEntityRenderer(RainbowMod.LIGHTNING_PROJECTILE.get(),
-                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
+                context -> new Model3DProjectileRenderer<>(context, 1.1f, 0.0f));
+        event.registerEntityRenderer(RainbowMod.SPELL_PROJECTILE.get(),
+                context -> new Model3DProjectileRenderer<>(context, 1.4f, 12.0f));
         event.registerEntityRenderer(RainbowMod.SNOW_PROJECTILE.get(),
                 context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
+    }
+
+    @SubscribeEvent
+    public static void onLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(AngelWingsModel.LAYER, AngelWingsModel::createLayer);
+    }
+
+    @SubscribeEvent
+    public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        for (String skin : new String[]{"default", "slim"}) {
+            net.minecraft.client.renderer.entity.player.PlayerRenderer renderer = event.getSkin(skin);
+            if (renderer != null) renderer.addLayer(new AngelWingsLayer(renderer, event.getEntityModels()));
+        }
     }
 }

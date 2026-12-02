@@ -2,6 +2,7 @@ package com.example.rainbowmod;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -25,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class BoxingGloveItem extends Item {
+public class BoxingGloveItem extends Item implements LeftClickItem {
     public static final String RANGE_TAG = "PunchRange";
 
     public BoxingGloveItem(Properties properties) {
@@ -44,8 +45,18 @@ public class BoxingGloveItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide() && level instanceof ServerLevel serverLevel
+        if (!level.isClientSide()) {
+            increaseRange(stack);
+            player.displayClientMessage(Component.translatable("message.rainbowmod.punch_range", getRange(stack)), true);
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    @Override
+    public void onLeftClick(ServerPlayer player, ItemStack stack) {
+        if (player.serverLevel() instanceof ServerLevel serverLevel
                 && !player.getCooldowns().isOnCooldown(this)) {
+            Level level = serverLevel;
             Vec3 eye = player.getEyePosition();
             Vec3 end = eye.add(player.getLookAngle().scale(4.0));
             BlockHitResult blockHit = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER,
@@ -70,9 +81,8 @@ public class BoxingGloveItem extends Item {
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 0.8f, 0.8f);
-            player.getCooldowns().addCooldown(this, 12);
+            player.getCooldowns().addCooldown(this, 100);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     @Override

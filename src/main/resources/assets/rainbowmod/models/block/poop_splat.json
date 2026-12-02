@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "rainbowmod:block/poop_splat",
-    "particle": "rainbowmod:block/poop_splat"
-  }
-}

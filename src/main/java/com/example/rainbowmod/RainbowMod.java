@@ -65,6 +65,8 @@ public class RainbowMod {
                     entity.setDeltaMovement(0, 0, 0);
                 }
             });
+    public static final RegistryObject<MobEffect> ICE_SHELL =
+            EFFECTS.register("ice_shell", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xCFF3FF) {});
     public static final RegistryObject<MobEffect> SNOW_COVER =
             EFFECTS.register("snow_cover", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xF5FAFF) {});
     public static final RegistryObject<EntityType<PoopProjectile>> POOP_PROJECTILE =
@@ -82,6 +84,11 @@ public class RainbowMod {
                     .<SnowShooterProjectile>of(SnowShooterProjectile::new, MobCategory.MISC)
                     .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10)
                     .build(MODID + ":snow_projectile"));
+    public static final RegistryObject<EntityType<SpellProjectile>> SPELL_PROJECTILE =
+            ENTITY_TYPES.register("spell_projectile", () -> EntityType.Builder
+                    .<SpellProjectile>of(SpellProjectile::new, MobCategory.MISC)
+                    .sized(0.4f, 0.4f).clientTrackingRange(6).updateInterval(2)
+                    .build(MODID + ":spell_projectile"));
 
     // Частицы-«код» для хакерских предметов
     public static final RegistryObject<SimpleParticleType> CODE_PARTICLE =
@@ -178,17 +185,6 @@ public class RainbowMod {
 
     // ---------------- Новое в 1.1.1: блоки ----------------
 
-    // Табличка для протестов (ЛКМ по ней меняет картинку)
-    public static final RegistryObject<Block> PROTEST_SIGN = BLOCKS.register("protest_sign",
-            () -> new ProtestSignBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.WOOD)
-                    .strength(1.0f)
-                    .sound(SoundType.WOOD)
-                    .noOcclusion()));
-
-    public static final RegistryObject<Item> PROTEST_SIGN_ITEM = ITEMS.register("protest_sign",
-            () -> new BlockItem(PROTEST_SIGN.get(), new Item.Properties()));
-
     // Игрушка со скином автора (ПКМ — говорит)
     public static final RegistryObject<Block> TOY = BLOCKS.register("toy",
             () -> new ToyBlock(BlockBehaviour.Properties.of()
@@ -266,6 +262,9 @@ public class RainbowMod {
     public static final RegistryObject<Item> BOXING_GLOVE = ITEMS.register("boxing_glove",
             () -> new BoxingGloveItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> SPELL = ITEMS.register("spell",
+            () -> new SpellItem(new Item.Properties().stacksTo(16)));
+
     public static final RegistryObject<Item> ANGEL_WINGS = ITEMS.register("angel_wings",
             () -> new AngelWingsItem(new Item.Properties().durability(432)));
 
@@ -287,7 +286,6 @@ public class RainbowMod {
                         output.accept(RAINBOW_SWORD.get());
                         output.accept(RAINBOW_PICKAXE.get());
                         output.accept(HEARTS.get());
-                        output.accept(PROTEST_SIGN_ITEM.get());
                         output.accept(TOY_ITEM.get());
                         output.accept(SPIDER_WEB.get());
                         output.accept(AMANITA.get());
@@ -304,6 +302,7 @@ public class RainbowMod {
                         output.accept(CROWN.get());
                         output.accept(BOXING_GLOVE.get());
                         output.accept(ANGEL_WINGS.get());
+                        output.accept(SPELL.get());
                     })
                     .build());
 

@@ -1,6 +1,7 @@
 package com.example.rainbowmod;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -15,15 +16,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class PoopItem extends Item {
+public class PoopItem extends Item implements LeftClickItem {
     public PoopItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide() && level instanceof ServerLevel serverLevel
+    public void onLeftClick(ServerPlayer player, ItemStack stack) {
+        if (player.serverLevel() instanceof ServerLevel serverLevel
                 && !player.getCooldowns().isOnCooldown(this)) {
             PoopProjectile projectile = new PoopProjectile(serverLevel, player);
             projectile.shootFromRotation(player, player.getXRot(), player.getYRot(),
@@ -32,9 +32,8 @@ public class PoopItem extends Item {
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.SLIME_BLOCK_PLACE, SoundSource.PLAYERS, 0.8f, 0.8f);
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            player.getCooldowns().addCooldown(this, 10);
+            player.getCooldowns().addCooldown(this, 100);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     @Override

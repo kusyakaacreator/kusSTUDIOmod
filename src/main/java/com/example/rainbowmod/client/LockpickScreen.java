@@ -75,13 +75,13 @@ public class LockpickScreen extends Screen {
         int top = height / 2 - 12;
         int barWidth = 300;
         graphics.fill(left, top, left + barWidth, top + 24, 0xFF252D36);
-        int targetStart = 60;
-        int targetWidth = Math.max(8, barWidth * 10 / 80);
-        int targetX = left + barWidth * targetStart / 80;
+        int targetStart = 37;
+        int targetWidth = Math.max(8, barWidth * 7 / 50);
+        int targetX = left + barWidth * targetStart / 50;
         if (targetX + targetWidth > left + barWidth) targetWidth = left + barWidth - targetX;
         graphics.fill(targetX, top, targetX + targetWidth, top + 24, 0xFF4A9A62);
-        int marker = Math.floorMod(elapsed + phase, 80);
-        int markerX = left + barWidth * marker / 80;
+        int marker = Math.floorMod(elapsed + phase, 50);
+        int markerX = left + barWidth * marker / 50;
         graphics.fill(markerX - 2, top - 8, markerX + 3, top + 32, 0xFFFF5555);
         graphics.drawCenteredString(font, Component.translatable("gui.rainbowmod.lockpick.click"),
                 center, top + 34, waiting ? 0xFF8A8A8A : 0xFFFFFFFF);

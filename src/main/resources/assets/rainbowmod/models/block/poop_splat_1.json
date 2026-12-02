@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "particle": "rainbowmod:block/poop_splat_1",
+  "splat": "rainbowmod:block/poop_splat_1"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    0,
+    0.06,
+    0
+   ],
+   "to": [
+    16,
+    0.06,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#splat"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#splat"
+    }
+   }
+  }
+ ]
+}

@@ -2,6 +2,7 @@ package com.example.rainbowmod;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -13,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class SnowShooterItem extends Item {
+public class SnowShooterItem extends Item implements LeftClickItem {
     public static final String MODE_TAG = "SnowMode";
 
     public SnowShooterItem(Properties properties) {
@@ -34,22 +35,31 @@ public class SnowShooterItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (level instanceof ServerLevel serverLevel && !player.getCooldowns().isOnCooldown(this)) {
-            int mode = getMode(stack);
-            int count = mode == 2 ? 10 : 1;
-            boolean ice = mode == 1;
-            for (int i = 0; i < count; i++) {
-                SnowShooterProjectile projectile = new SnowShooterProjectile(serverLevel, player, ice, count > 1);
-                float spread = count == 1 ? 0.0f : 7.0f;
-                projectile.shootFromRotation(player, player.getXRot(), player.getYRot(),
-                        -10.0f, 1.65f, spread);
-                serverLevel.addFreshEntity(projectile);
-            }
-            if (!player.getAbilities().instabuild) stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-            player.getCooldowns().addCooldown(this, mode == 2 ? 28 : 12);
+        if (level instanceof ServerLevel serverLevel) cycleMode(serverLevel, player);
+        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+    }
+
+    @Override
+    public void onLeftClick(ServerPlayer player, ItemStack stack) {
+        if (player.getCooldowns().isOnCooldown(this)) return;
+        int mode = getMode(stack);
+        if (mode == 2) {
+            SnowBurstEvents.start(player);
+        } else {
+            fire(player, mode == 1, false);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        if (!player.getAbilities().instabuild) stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+        player.getCooldowns().addCooldown(this, 100);
+    }
+
+    public static void fire(ServerPlayer player, boolean ice, boolean volley) {
+        ServerLevel level = player.serverLevel();
+        SnowShooterProjectile projectile = new SnowShooterProjectile(level, player, ice, volley);
+        projectile.shootFromRotation(player, player.getXRot(), player.getYRot(),
+                0.0f, 1.65f, volley ? 3.0f : 0.0f);
+        level.addFreshEntity(projectile);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                net.minecraft.sounds.SoundEvents.SNOWBALL_THROW, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.2f);
     }
 
     @Override

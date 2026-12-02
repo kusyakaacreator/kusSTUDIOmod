@@ -41,7 +41,7 @@ public class PoopProjectile extends ThrowableItemProjectile {
                         living.getX(), living.getEyeY(), living.getZ(), 8, 0.25, 0.15, 0.25, 0.08);
             }
         }
-        super.onHitEntity(hit);
+        discard();
     }
 
     @Override
@@ -54,7 +54,7 @@ public class PoopProjectile extends ThrowableItemProjectile {
                         SoundSource.BLOCKS, 0.7f, 0.65f);
             }
         }
-        super.onHitBlock(hit);
+        discard();
     }
 
     @Override

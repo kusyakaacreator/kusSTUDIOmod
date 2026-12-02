@@ -1,4 +1,4 @@
-# kusSTUDIOmod — 1.3.1 (Minecraft 1.20.1 / Forge)
+# kusSTUDIOmod — 1.3.2 (Minecraft 1.20.1 / Forge)
 
 ## Build requirements
 
@@ -27,11 +27,21 @@ The reobfuscated mod JAR is written to `build/libs/`.
 ## New in 1.2.1
 
 - Smaller amanita and Milkey models, updated money textures, a better-fitting worn crown, and a seated toy with a left-click thank-you message.
-- Added two bilingual protest sign designs.
 - Spider web now reaches farther, briefly binds hit players, displays a release timer, and removes placed web after 50 seconds.
 - The propeller cap allows a slightly faster descent. Small players can remain upright while moving through low spaces.
 - Added angel wings for free flight and fall protection, plus a boxing glove with selectable knockback and a short stun.
 - Added a throwable 3D poop item/projectile that nauseates entities and leaves smoky splats which disappear after 35 seconds.
+
+## New in 1.3.2
+
+- Removed the protest sign. Left and right mouse buttons are swapped for the web, boxing glove, snow shooter, poop and lightning.
+- 5-second cooldown for the snow shooter, poop, boxing glove and lightning.
+- New 3D models: poop, lightning, boxing glove, Brawl Stars style snow shooter, banknote bundle, cage-trap chest.
+- Poop splats have three random brown smear variants; the web now renders with transparency.
+- Ice shots always place a large ice block on the target; the volley fires as a queue of snowballs.
+- Angel wings render with a flap animation; Shift takes off.
+- Lightning flies briefly and strikes on contact; lock-picking marker is faster.
+- New item: Spell (hold right-click for 5 seconds; blindness + burning on hit).
 
 ## New in 1.3.1
 
@@ -45,8 +55,8 @@ The reobfuscated mod JAR is written to `build/libs/`.
 |---|---|---|
 | Camera | Right-click | Toggle camera view |
 | Camera | Mouse wheel | Zoom in/out |
-| Web | Left-click | Switch shoot/swing mode |
-| Web | Right-click | Use selected web mode |
+| Web | Right-click | Switch shoot/swing mode |
+| Web | Left-click | Use selected web mode |
 | Phone | Right-click | Open phone |
 | Phone | Left-click | Configure contacts and reply rules |
 | Phone | In phone UI | Messenger, chat, wallpaper themes |
@@ -54,15 +64,15 @@ The reobfuscated mod JAR is written to `build/libs/`.
 | Fortune wheel | Left-click | Spin |
 | Toy | Left-click while holding | Show the thank-you message |
 | Toy | Right-click when placed | Show the thank-you message |
-| Protest sign | Left-click, or right-click with an empty hand | Change the picture |
-| Boxing glove | Left-click | Cycle knockback distance from 1 to 30 blocks |
-| Boxing glove | Right-click | Punch the targeted entity |
+| Boxing glove | Right-click | Cycle knockback distance from 1 to 30 blocks |
+| Boxing glove | Left-click | Punch the targeted entity (5 s cooldown) |
 | Angel wings | Right-click while held | Equip in the chest slot |
-| Angel wings | Double-tap jump | Toggle free flight while equipped |
-| Poop | Right-click | Throw; nauseates entities and leaves a temporary splat on blocks |
-| Lightning | Right-click | Throw; calls down lightning where it hits |
-| Snow shooter | Left-click | Cycle between snowball, ice and volley modes |
-| Snow shooter | Right-click | Fire the selected mode |
+| Angel wings | Shift / double-tap jump | Take off and fly while equipped |
+| Poop | Left-click | Throw; nauseates entities and leaves a temporary splat on blocks (5 s cooldown) |
+| Lightning | Left-click | Throw a short-range bolt that strikes on contact (5 s cooldown) |
+| Snow shooter | Right-click | Cycle between snowball, ice and queued volley modes |
+| Snow shooter | Left-click | Fire the selected mode (5 s cooldown) |
+| Spell | Hold right-click 5 s, release | Fire a purple spell that blinds and ignites |
 | Cage trap | Place and open | Try the three-attempt lock-picking challenge |
 | Hearts | Right-click | Open heart settings |
 

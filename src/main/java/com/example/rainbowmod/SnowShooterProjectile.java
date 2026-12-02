@@ -51,6 +51,7 @@ public class SnowShooterProjectile extends ThrowableItemProjectile {
                         target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
                         35, target.getBbWidth() * 0.7, target.getBbHeight() * 0.45,
                         target.getBbWidth() * 0.7, 0.025);
+                target.addEffect(new MobEffectInstance(RainbowMod.ICE_SHELL.get(), 80, 0, false, false, false));
                 if (serverLevel.random.nextFloat() < 0.3f) {
                     target.addEffect(new MobEffectInstance(RainbowMod.ICE_FREEZE.get(), 100, 0, false, true, true));
                 }
@@ -67,7 +68,7 @@ public class SnowShooterProjectile extends ThrowableItemProjectile {
                 }
             }
         }
-        super.onHitEntity(hit);
+        discard();
     }
 
     @Override
@@ -76,7 +77,7 @@ public class SnowShooterProjectile extends ThrowableItemProjectile {
             serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, hit.getLocation().x, hit.getLocation().y,
                     hit.getLocation().z, 14, 0.3, 0.3, 0.3, 0.02);
         }
-        super.onHitBlock(hit);
+        discard();
     }
 
     @Override

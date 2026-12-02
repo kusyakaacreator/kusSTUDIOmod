@@ -1,22 +1,275 @@
 {
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "rainbowmod:block/cage_trap",
-    "wood": "rainbowmod:block/cage_trap",
-    "iron": "minecraft:block/iron_block"
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "rainbowmod:block/cage_trap",
+  "chest": "rainbowmod:block/cage_trap"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
   },
-  "elements": [
-    {
-      "from": [1, 1, 2], "to": [15, 9, 14],
-      "faces": {"north":{"texture":"#wood"},"south":{"texture":"#wood"},"east":{"texture":"#wood"},"west":{"texture":"#wood"},"up":{"texture":"#wood"},"down":{"texture":"#wood"}}
+  "ground": {
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "fixed": {
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  }
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    10,
+    15
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      14,
+      19,
+      28,
+      33
+     ],
+     "texture": "#chest"
     },
-    {
-      "from": [1, 9, 1], "to": [15, 12, 15],
-      "faces": {"north":{"texture":"#wood"},"south":{"texture":"#wood"},"east":{"texture":"#wood"},"west":{"texture":"#wood"},"up":{"texture":"#wood"},"down":{"texture":"#wood"}}
+    "down": {
+     "uv": [
+      28,
+      19,
+      42,
+      33
+     ],
+     "texture": "#chest"
     },
-    {
-      "from": [7, 5, 0], "to": [9, 8, 3],
-      "faces": {"north":{"texture":"#iron"},"south":{"texture":"#iron"},"east":{"texture":"#iron"},"west":{"texture":"#iron"},"up":{"texture":"#iron"},"down":{"texture":"#iron"}}
+    "west": {
+     "uv": [
+      0,
+      33,
+      14,
+      43
+     ],
+     "texture": "#chest"
+    },
+    "north": {
+     "uv": [
+      14,
+      33,
+      28,
+      43
+     ],
+     "texture": "#chest"
+    },
+    "east": {
+     "uv": [
+      28,
+      33,
+      42,
+      43
+     ],
+     "texture": "#chest"
+    },
+    "south": {
+     "uv": [
+      42,
+      33,
+      56,
+      43
+     ],
+     "texture": "#chest"
     }
-  ]
+   }
+  },
+  {
+   "from": [
+    1,
+    10,
+    1
+   ],
+   "to": [
+    15,
+    15,
+    15
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      14,
+      0,
+      28,
+      14
+     ],
+     "texture": "#chest"
+    },
+    "down": {
+     "uv": [
+      28,
+      0,
+      42,
+      14
+     ],
+     "texture": "#chest"
+    },
+    "west": {
+     "uv": [
+      0,
+      14,
+      14,
+      19
+     ],
+     "texture": "#chest"
+    },
+    "north": {
+     "uv": [
+      14,
+      14,
+      28,
+      19
+     ],
+     "texture": "#chest"
+    },
+    "east": {
+     "uv": [
+      28,
+      14,
+      42,
+      19
+     ],
+     "texture": "#chest"
+    },
+    "south": {
+     "uv": [
+      42,
+      14,
+      56,
+      19
+     ],
+     "texture": "#chest"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    8,
+    0
+   ],
+   "to": [
+    9,
+    12,
+    1
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      1,
+      45,
+      3,
+      46
+     ],
+     "texture": "#chest"
+    },
+    "down": {
+     "uv": [
+      3,
+      45,
+      5,
+      46
+     ],
+     "texture": "#chest"
+    },
+    "west": {
+     "uv": [
+      0,
+      46,
+      1,
+      50
+     ],
+     "texture": "#chest"
+    },
+    "north": {
+     "uv": [
+      1,
+      46,
+      3,
+      50
+     ],
+     "texture": "#chest"
+    },
+    "east": {
+     "uv": [
+      3,
+      46,
+      4,
+      50
+     ],
+     "texture": "#chest"
+    },
+    "south": {
+     "uv": [
+      4,
+      46,
+      6,
+      50
+     ],
+     "texture": "#chest"
+    }
+   }
+  }
+ ]
 }

@@ -37,7 +37,7 @@ public final class PrisonManager {
         data.putInt(Y, center.getY());
         data.putInt(Z, center.getZ());
         data.putInt(ATTEMPTS, 3);
-        data.putInt(PHASE, level.random.nextInt(80));
+        data.putInt(PHASE, level.random.nextInt(50));
         data.putLong(START, level.getGameTime());
         data.putLong(RELEASE, 0);
         player.teleportTo(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
@@ -104,9 +104,9 @@ public final class PrisonManager {
         var data = player.getPersistentData();
         if (!data.getBoolean(TRAPPED) || data.getLong(RELEASE) > 0) return;
         long elapsed = player.serverLevel().getGameTime() - data.getLong(START);
-        int phase = Math.floorMod((int) elapsed + data.getInt(PHASE), 80);
+        int phase = Math.floorMod((int) elapsed + data.getInt(PHASE), 50);
         int attempts = data.getInt(ATTEMPTS);
-        if (phase >= 60 && phase <= 69) {
+        if (phase >= 37 && phase <= 43) {
             release(player, false);
             return;
         }

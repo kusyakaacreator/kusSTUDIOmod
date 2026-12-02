@@ -5,6 +5,7 @@ import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -32,10 +33,10 @@ import java.util.List;
 
 /**
  * Паутина.
- * ЛКМ — переключить режим (0 = выстрел паутиной, 1 = полёт на паутине).
- * ПКМ — выполнить действие выбранного режима.
+ * ПКМ — переключить режим (0 = выстрел паутиной, 1 = полёт на паутине).
+ * ЛКМ — выполнить действие выбранного режима.
  */
-public class SpiderWebItem extends Item {
+public class SpiderWebItem extends Item implements LeftClickItem {
     public static final String MODE_TAG = "WebMode";
     private static final double RANGE = 40.0;
 
@@ -54,10 +55,17 @@ public class SpiderWebItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
-            act(serverLevel, player, stack);
+        if (!level.isClientSide()) {
+            toggleMode(stack);
+            player.displayClientMessage(Component.translatable(getMode(stack) == 1
+                    ? "message.rainbowmod.web_swing" : "message.rainbowmod.web_shoot"), true);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    @Override
+    public void onLeftClick(ServerPlayer player, ItemStack stack) {
+        act(player.serverLevel(), player, stack);
     }
 
     private void act(ServerLevel level, Player player, ItemStack stack) {

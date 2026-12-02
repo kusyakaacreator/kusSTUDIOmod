@@ -13,11 +13,14 @@ import net.minecraftforge.fml.common.Mod;
 public class IceEntityRender {
     @SubscribeEvent
     public static void onRenderLiving(RenderLivingEvent.Post<?, ?> event) {
-        if (!event.getEntity().hasEffect(RainbowMod.ICE_FREEZE.get())) return;
+        var entity = event.getEntity();
+        if (!entity.hasEffect(RainbowMod.ICE_FREEZE.get()) && !entity.hasEffect(RainbowMod.ICE_SHELL.get())) return;
+        float w = entity.getBbWidth() * 1.5f;
+        float h = entity.getBbHeight() * 1.15f;
         var pose = event.getPoseStack();
         pose.pushPose();
-        pose.translate(-event.getEntity().getBbWidth() * 0.5, 0, -event.getEntity().getBbWidth() * 0.5);
-        pose.scale(event.getEntity().getBbWidth(), event.getEntity().getBbHeight(), event.getEntity().getBbWidth());
+        pose.translate(-w * 0.5, -0.05, -w * 0.5);
+        pose.scale(w, h, w);
         Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
                 Blocks.ICE.defaultBlockState(), pose, event.getMultiBufferSource(),
                 event.getPackedLight(), OverlayTexture.NO_OVERLAY);
