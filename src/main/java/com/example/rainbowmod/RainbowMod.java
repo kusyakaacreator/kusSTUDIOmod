@@ -90,6 +90,33 @@ public class RainbowMod {
                     .sized(0.4f, 0.4f).clientTrackingRange(6).updateInterval(2)
                     .build(MODID + ":spell_projectile"));
 
+    public static final RegistryObject<EntityType<JesterBlastProjectile>> CONFETTI_PROJECTILE =
+            ENTITY_TYPES.register("confetti_projectile", () -> EntityType.Builder
+                    .<JesterBlastProjectile>of(JesterBlastProjectile::confetti, MobCategory.MISC)
+                    .sized(0.3f, 0.3f).clientTrackingRange(6).updateInterval(2)
+                    .build(MODID + ":confetti_projectile"));
+    public static final RegistryObject<EntityType<JesterBlastProjectile>> JESTER_HEAD_PROJECTILE =
+            ENTITY_TYPES.register("jester_head_projectile", () -> EntityType.Builder
+                    .<JesterBlastProjectile>of(JesterBlastProjectile::head, MobCategory.MISC)
+                    .sized(0.6f, 0.6f).clientTrackingRange(8).updateInterval(2)
+                    .build(MODID + ":jester_head_projectile"));
+    public static final RegistryObject<EntityType<FallenKnight>> FALLEN_KNIGHT =
+            ENTITY_TYPES.register("fallen_knight", () -> EntityType.Builder
+                    .<FallenKnight>of(FallenKnight::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f).clientTrackingRange(8)
+                    .build(MODID + ":fallen_knight"));
+    public static final RegistryObject<EntityType<JesterMinion>> JESTER_MINION =
+            ENTITY_TYPES.register("jester_minion", () -> EntityType.Builder
+                    .<JesterMinion>of(JesterMinion::new, MobCategory.CREATURE)
+                    .sized(0.45f, 0.95f).clientTrackingRange(8)
+                    .build(MODID + ":jester_minion"));
+
+    public static final RegistryObject<MobEffect> INFECTED =
+            EFFECTS.register("infected", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x7BA21A) {}
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH,
+                            "5d9c0f0e-3b1f-4a52-9d1e-4f7a1c2b8e31", -0.5,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
+
     // Частицы-«код» для хакерских предметов
     public static final RegistryObject<SimpleParticleType> CODE_PARTICLE =
             PARTICLES.register("code", () -> new SimpleParticleType(false));
@@ -265,6 +292,29 @@ public class RainbowMod {
     public static final RegistryObject<Item> SPELL = ITEMS.register("spell",
             () -> new SpellItem(new Item.Properties().stacksTo(16)));
 
+    public static final ForgeTier KING_TIER = new ForgeTier(
+            3, 1800, 8.0f, 3.0f, 22,
+            BlockTags.NEEDS_DIAMOND_TOOL,
+            () -> Ingredient.of(net.minecraft.world.item.Items.GOLD_INGOT));
+
+    public static final RegistryObject<Item> KING_SWORD = ITEMS.register("king_sword",
+            () -> new KingSwordItem(KING_TIER, 4, -2.4f, new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC)));
+
+    public static final RegistryObject<Item> FALLEN_KING_SWORD = ITEMS.register("fallen_king_sword",
+            () -> new FallenKingSwordItem(KING_TIER, 3, -2.4f, new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC)));
+
+    public static final RegistryObject<Item> FALLEN_KING_HELMET = ITEMS.register("fallen_king_helmet",
+            () -> new HeadwearItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> JESTER_STAFF = ITEMS.register("jester_staff",
+            () -> new JesterStaffItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC)));
+
+    // Скрытые предметы-модели для снарядов
+    public static final RegistryObject<Item> CONFETTI_ITEM = ITEMS.register("confetti_ball",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> JESTER_HEAD_ITEM = ITEMS.register("jester_head",
+            () -> new Item(new Item.Properties()));
+
     public static final RegistryObject<Item> ANGEL_WINGS = ITEMS.register("angel_wings",
             () -> new AngelWingsItem(new Item.Properties().durability(432)));
 
@@ -303,6 +353,10 @@ public class RainbowMod {
                         output.accept(BOXING_GLOVE.get());
                         output.accept(ANGEL_WINGS.get());
                         output.accept(SPELL.get());
+                        output.accept(KING_SWORD.get());
+                        output.accept(FALLEN_KING_SWORD.get());
+                        output.accept(FALLEN_KING_HELMET.get());
+                        output.accept(JESTER_STAFF.get());
                     })
                     .build());
 
@@ -315,6 +369,12 @@ public class RainbowMod {
         EFFECTS.register(bus);
         ENTITY_TYPES.register(bus);
         bus.addListener(this::commonSetup);
+        bus.addListener(this::onAttributes);
+    }
+
+    private void onAttributes(net.minecraftforge.event.entity.EntityAttributeCreationEvent event) {
+        event.put(FALLEN_KNIGHT.get(), FallenKnight.createAttributes().build());
+        event.put(JESTER_MINION.get(), JesterMinion.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

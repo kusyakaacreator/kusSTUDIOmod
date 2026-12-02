@@ -6,7 +6,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
-    private static final String PROTOCOL = "4";
+    private static final String PROTOCOL = "5";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(RainbowMod.MODID, "main"),
@@ -42,5 +42,7 @@ public final class ModNetwork {
                 SetModePacket::encode, SetModePacket::decode, SetModePacket::handle);
         CHANNEL.registerMessage(id++, LeftClickPacket.class,
                 LeftClickPacket::encode, LeftClickPacket::decode, LeftClickPacket::handle);
+        CHANNEL.registerMessage(id++, JesterLaughPacket.class,
+                JesterLaughPacket::encode, JesterLaughPacket::decode, JesterLaughPacket::handle);
     }
 }

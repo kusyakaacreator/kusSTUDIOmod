@@ -1,4 +1,4 @@
-# kusSTUDIOmod — 1.3.2 (Minecraft 1.20.1 / Forge)
+# kusSTUDIOmod — 1.4.3 (Minecraft 1.20.1 / Forge)
 
 ## Build requirements
 
@@ -31,6 +31,14 @@ The reobfuscated mod JAR is written to `build/libs/`.
 - The propeller cap allows a slightly faster descent. Small players can remain upright while moving through low spaces.
 - Added angel wings for free flight and fall protection, plus a boxing glove with selectable knockback and a short stun.
 - Added a throwable 3D poop item/projectile that nauseates entities and leaves smoky splats which disappear after 35 seconds.
+
+## New in 1.4.3
+
+- Cooldowns are now 1.5 s; cage imprisonment lasts 100 s; poop splats have a pressure-plate hitbox.
+- Right-click on the web, snow shooter and glove opens a mode window with an icon per option.
+- Reworked chest, banknote, cage, snow shooter, wings, spell, poop and lightning models.
+- New: King's Sword, Fallen King's Sword (summons two Fallen Knights, infection), Fallen King's Helmet, Jester's Staff (minions, confetti volley, deadly joke).
+- New mobs: Fallen Knight (two death animations) and Jester's minions (pig, toad, lizard).
 
 ## New in 1.3.2
 
@@ -72,6 +80,11 @@ The reobfuscated mod JAR is written to `build/libs/`.
 | Lightning | Left-click | Throw a short-range bolt that strikes on contact (5 s cooldown) |
 | Snow shooter | Right-click | Cycle between snowball, ice and queued volley modes |
 | Snow shooter | Left-click | Fire the selected mode (5 s cooldown) |
+| King's sword | Right-click | Royal Decree: Strength and Resistance for 10 s (30 s cooldown) |
+| Fallen King's sword | Right-click | Choose Summon knights / Infection |
+| Fallen King's sword | Left-click | Use it (summon cooldown 50 s) |
+| Jester's staff | Right-click | Choose Minions / Confetti volley / Deadly joke |
+| Jester's staff | Left-click | Use it |
 | Spell | Hold right-click 5 s, release | Fire a purple spell that blinds and ignites |
 | Cage trap | Place and open | Try the three-attempt lock-picking challenge |
 | Hearts | Right-click | Open heart settings |

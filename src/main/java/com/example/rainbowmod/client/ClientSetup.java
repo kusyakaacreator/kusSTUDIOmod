@@ -45,6 +45,12 @@ public class ClientSetup {
                 context -> new Model3DProjectileRenderer<>(context, 0.75f, 0.0f));
         event.registerEntityRenderer(RainbowMod.SPELL_PROJECTILE.get(),
                 context -> new Model3DProjectileRenderer<>(context, 1.4f, 12.0f));
+        event.registerEntityRenderer(RainbowMod.CONFETTI_PROJECTILE.get(),
+                context -> new Model3DProjectileRenderer<>(context, 0.9f, 20.0f));
+        event.registerEntityRenderer(RainbowMod.JESTER_HEAD_PROJECTILE.get(),
+                context -> new Model3DProjectileRenderer<>(context, 1.8f, 0.0f));
+        event.registerEntityRenderer(RainbowMod.FALLEN_KNIGHT.get(), FallenKnightModel.Renderer::new);
+        event.registerEntityRenderer(RainbowMod.JESTER_MINION.get(), JesterMinionModel.Renderer::new);
         event.registerEntityRenderer(RainbowMod.SNOW_PROJECTILE.get(),
                 context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
     }
@@ -52,6 +58,7 @@ public class ClientSetup {
     @SubscribeEvent
     public static void onLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(AngelWingsModel.LAYER, AngelWingsModel::createLayer);
+        event.registerLayerDefinition(JesterMinionModel.LAYER, JesterMinionModel::createLayer);
     }
 
     @SubscribeEvent

@@ -1,6 +1,8 @@
 package com.example.rainbowmod.client;
 
 import com.example.rainbowmod.BoxingGloveItem;
+import com.example.rainbowmod.FallenKingSwordItem;
+import com.example.rainbowmod.JesterStaffItem;
 import com.example.rainbowmod.RainbowMod;
 import com.example.rainbowmod.SnowShooterItem;
 import com.example.rainbowmod.SpiderWebItem;
@@ -41,6 +43,15 @@ public class ModeSelectScreen extends Screen {
             options.add(new Option("snow_ice", Component.translatable("mode.rainbowmod.snow_ice"), 1));
             options.add(new Option("snow_queue", Component.translatable("mode.rainbowmod.snow_queue"), 2));
             current = SnowShooterItem.getMode(stack);
+        } else if (kind == SetModePacket.FALLEN) {
+            options.add(new Option("fallen_summon", Component.translatable("mode.rainbowmod.fallen_summon"), 0));
+            options.add(new Option("fallen_infect", Component.translatable("mode.rainbowmod.fallen_infect"), 1));
+            current = FallenKingSwordItem.getMode(stack);
+        } else if (kind == SetModePacket.JESTER) {
+            options.add(new Option("jester_minions", Component.translatable("mode.rainbowmod.jester_0"), 0));
+            options.add(new Option("jester_confetti", Component.translatable("mode.rainbowmod.jester_1"), 1));
+            options.add(new Option("jester_joke", Component.translatable("mode.rainbowmod.jester_2"), 2));
+            current = JesterStaffItem.getMode(stack);
         } else {
             for (int range : new int[]{1, 5, 10, 15, 20, 30}) {
                 options.add(new Option("glove_" + range,

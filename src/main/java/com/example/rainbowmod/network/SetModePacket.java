@@ -1,6 +1,8 @@
 package com.example.rainbowmod.network;
 
 import com.example.rainbowmod.BoxingGloveItem;
+import com.example.rainbowmod.FallenKingSwordItem;
+import com.example.rainbowmod.JesterStaffItem;
 import com.example.rainbowmod.SnowShooterItem;
 import com.example.rainbowmod.SpiderWebItem;
 import net.minecraft.network.FriendlyByteBuf;
@@ -17,6 +19,8 @@ public class SetModePacket {
     public static final int WEB = 0;
     public static final int GLOVE = 1;
     public static final int SNOW = 2;
+    public static final int FALLEN = 3;
+    public static final int JESTER = 4;
 
     private final int kind;
     private final int value;
@@ -54,6 +58,15 @@ public class SetModePacket {
                 int mode = Mth.clamp(value, 0, 2);
                 stack.getOrCreateTag().putInt(SnowShooterItem.MODE_TAG, mode);
                 player.displayClientMessage(Component.translatable("message.rainbowmod.snow_mode_" + mode), true);
+            } else if (kind == FALLEN && stack.getItem() instanceof FallenKingSwordItem) {
+                int mode = Mth.clamp(value, 0, 1);
+                stack.getOrCreateTag().putInt(FallenKingSwordItem.MODE_TAG, mode);
+                player.displayClientMessage(Component.translatable("mode.rainbowmod.fallen_"
+                        + (mode == 0 ? "summon" : "infect")), true);
+            } else if (kind == JESTER && stack.getItem() instanceof JesterStaffItem) {
+                int mode = Mth.clamp(value, 0, 2);
+                stack.getOrCreateTag().putInt(JesterStaffItem.MODE_TAG, mode);
+                player.displayClientMessage(Component.translatable("mode.rainbowmod.jester_" + mode), true);
             }
         });
         packet.setPacketHandled(true);
