@@ -35,7 +35,10 @@ public class SnowShooterItem extends Item implements LeftClickItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (level instanceof ServerLevel serverLevel) cycleMode(serverLevel, player);
+        if (level.isClientSide()) {
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> com.example.rainbowmod.client.ModeSelectScreen.open(2));
+        }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 

@@ -55,10 +55,9 @@ public class SpiderWebItem extends Item implements LeftClickItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide()) {
-            toggleMode(stack);
-            player.displayClientMessage(Component.translatable(getMode(stack) == 1
-                    ? "message.rainbowmod.web_swing" : "message.rainbowmod.web_shoot"), true);
+        if (level.isClientSide()) {
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> com.example.rainbowmod.client.ModeSelectScreen.open(0));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

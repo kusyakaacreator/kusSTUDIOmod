@@ -70,5 +70,13 @@
   "effect.rainbowmod.ice_shell": "Ice Block",
   "message.rainbowmod.spell_charging": "Charging spell...",
   "message.rainbowmod.spell_ready": "Release!",
-  "message.rainbowmod.spell_not_ready": "The spell was not charged in time"
+  "message.rainbowmod.spell_not_ready": "The spell was not charged in time",
+  "screen.rainbowmod.mode.title": "Select mode",
+  "screen.rainbowmod.mode.hint": "Click an option to select it (Esc to close)",
+  "mode.rainbowmod.web_shoot": "Shoot",
+  "mode.rainbowmod.web_swing": "Swing",
+  "mode.rainbowmod.snow_single": "Snowball",
+  "mode.rainbowmod.snow_ice": "Ice",
+  "mode.rainbowmod.snow_queue": "Volley",
+  "mode.rainbowmod.glove_range": "%s blocks"
 }

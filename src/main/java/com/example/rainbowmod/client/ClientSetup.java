@@ -40,9 +40,9 @@ public class ClientSetup {
     @SubscribeEvent
     public static void onEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(RainbowMod.POOP_PROJECTILE.get(),
-                context -> new Model3DProjectileRenderer<>(context, 0.9f, 25.0f));
+                context -> new Model3DProjectileRenderer<>(context, 0.6f, 25.0f));
         event.registerEntityRenderer(RainbowMod.LIGHTNING_PROJECTILE.get(),
-                context -> new Model3DProjectileRenderer<>(context, 1.1f, 0.0f));
+                context -> new Model3DProjectileRenderer<>(context, 0.75f, 0.0f));
         event.registerEntityRenderer(RainbowMod.SPELL_PROJECTILE.get(),
                 context -> new Model3DProjectileRenderer<>(context, 1.4f, 12.0f));
         event.registerEntityRenderer(RainbowMod.SNOW_PROJECTILE.get(),

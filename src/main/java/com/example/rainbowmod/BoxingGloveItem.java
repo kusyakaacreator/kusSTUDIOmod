@@ -45,9 +45,9 @@ public class BoxingGloveItem extends Item implements LeftClickItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide()) {
-            increaseRange(stack);
-            player.displayClientMessage(Component.translatable("message.rainbowmod.punch_range", getRange(stack)), true);
+        if (level.isClientSide()) {
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> com.example.rainbowmod.client.ModeSelectScreen.open(1));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

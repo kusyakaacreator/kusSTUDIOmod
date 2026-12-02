@@ -6,7 +6,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
-    private static final String PROTOCOL = "3";
+    private static final String PROTOCOL = "4";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(RainbowMod.MODID, "main"),
@@ -38,6 +38,8 @@ public final class ModNetwork {
                 LockpickAttemptPacket::encode, LockpickAttemptPacket::decode, LockpickAttemptPacket::handle);
         CHANNEL.registerMessage(id++, LockpickStatePacket.class,
                 LockpickStatePacket::encode, LockpickStatePacket::decode, LockpickStatePacket::handle);
+        CHANNEL.registerMessage(id++, SetModePacket.class,
+                SetModePacket::encode, SetModePacket::decode, SetModePacket::handle);
         CHANNEL.registerMessage(id++, LeftClickPacket.class,
                 LeftClickPacket::encode, LeftClickPacket::decode, LeftClickPacket::handle);
     }

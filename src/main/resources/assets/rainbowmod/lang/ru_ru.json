@@ -70,5 +70,13 @@
   "effect.rainbowmod.ice_shell": "Ледяная глыба",
   "message.rainbowmod.spell_charging": "Заряд заклинания…",
   "message.rainbowmod.spell_ready": "Отпусти!",
-  "message.rainbowmod.spell_not_ready": "Заклинание не успело зарядиться"
+  "message.rainbowmod.spell_not_ready": "Заклинание не успело зарядиться",
+  "screen.rainbowmod.mode.title": "Выбор режима",
+  "screen.rainbowmod.mode.hint": "Нажми на вариант, чтобы выбрать (Esc — закрыть)",
+  "mode.rainbowmod.web_shoot": "Выстрел",
+  "mode.rainbowmod.web_swing": "Полёт",
+  "mode.rainbowmod.snow_single": "Снежок",
+  "mode.rainbowmod.snow_ice": "Лёд",
+  "mode.rainbowmod.snow_queue": "Очередь",
+  "mode.rainbowmod.glove_range": "%s бл."
 }

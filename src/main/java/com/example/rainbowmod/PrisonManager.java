@@ -71,7 +71,7 @@ public final class PrisonManager {
                 for (int dz = -1; dz <= 1; dz++) {
                     if (Math.abs(dx) != 1 && Math.abs(dz) != 1 && dy != 2) continue;
                     BlockPos pos = center.offset(dx, dy, dz);
-                    level.setBlock(pos, RainbowMod.CAGE_BAR.get().defaultBlockState(), 3);
+                    level.setBlock(pos, CageBarBlock.stateFor(dx, dy, dz), 3);
                 }
             }
         }

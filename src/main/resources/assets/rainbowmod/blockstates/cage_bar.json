@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "rainbowmod:block/cage_bar"
-    }
+ "multipart": [
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "rainbowmod:block/cage_face_north"
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "rainbowmod:block/cage_face_south"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "rainbowmod:block/cage_face_east"
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "rainbowmod:block/cage_face_west"
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "rainbowmod:block/cage_face_up"
+   }
   }
+ ]
 }
